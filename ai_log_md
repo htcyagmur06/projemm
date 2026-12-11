@@ -596,6 +596,818 @@ Pages adresinde ekranda park yerlerini görürsen proje GitHub tarafında tamamd
 Adımlardan birinde takılırsan ekran görüntüsünü at, oradan devam edelim.
 
 
+11 Aralık Ödevi
+
+ben-Github hesabınızı vs code üzerinden bağlayınız ve aşağıdaki yeni istenen özellikleri ve değişiklikleri local de yaptıktan sonra GitHub a push ediniz.
+
+ GitHub üzerinde en az dört Issue oluşturunuz.
+* Issue'lara açıklama ve uygun etiketler ekleyiniz.
+* En az iki farklı Branch oluşturunuz.
+* Projenize arama özelliği ekleyiniz.
+* Projenize filtreleme veya sıralama özelliği ekleyiniz.
+* Yeni bir kullanıcı etkileşimi geliştiriniz.
+* Geliştirilen özellikleri ilgili branch üzerinden GitHub'a gönderiniz.
+
+Ödevin kod kısmını hazırladım. GitHub hesabına giriş yapmak, issue açmak ve push etmek senin hesabında yapılacağı için bunları ben yapamıyorum. Bunlar için adımları ve metinleri aşağıya yazdım. Kodun sözdizimini kontrol ettim ama tarayıcıda çalıştırıp deneyemedim, önce kendi bilgisayarında bir deneyip sonra push et.
+
+Eklediğim özellikler
+
+Her biri ayrı dosya, böylece her branch'e ayrı bir özellik koyabilirsin. Hepsi ana klasördeki sade index.html üzerinde çalışır.
+
+Dosya	Branch adı	İçerik
+arama-index.html	feature/arama	Plaka veya yer koduyla arama. Eşleşen yerler haritada vurgulanır, diğerleri soluklaşır.
+filtre-index.html	feature/filtre-siralama	Park yeri listesi. Tümü/Boş/Ayrıldı/Dolu filtreleri ve sıralama (yer kodu, önce boş, plaka, girişe yakınlık).
+detay-index.html	feature/yer-detay	Yeni etkileşim: haritada bir yere tıklayınca detay kartı açılır (konum, park süresi, kalan süre). Sürücü ekranında plaka gizlenir (34 •• 4821).
+hepsi-index.html	(isteğe bağlı)	Üç özellik bir arada, en sonda main'e koymak için.
+1. VS Code'u GitHub'a bağlama
+Git kurulu olsun.
+VS Code'da sol alttaki Accounts (kişi simgesi) → Sign in with GitHub de, tarayıcıda onayla.
+Ctrl + Shift + P → Git: Clone yaz, https://github.com/htcyagmur06/projemm.git adresini yapıştır, bir klasör seç ve Open de.
+
+GitHub'daki index.html.html dosyasının adını önce index.html yap, sonra clone et.
+
+2. Issue'lar (GitHub → Issues → New issue)
+
+Etiketleri sağdaki Labels kısmından seçersin. Hazır etiketler yeterli.
+
+Başlık: Park yerleri için arama özelliği ekle. Açıklama: Sürücü plaka veya yer koduyla arama yapıp aracının/yerin haritadaki konumunu görebilmeli. Etiket: enhancement
+Başlık: Park yerlerini duruma göre filtrele ve sırala. Açıklama: Boş, ayrılmış ve dolu yerler filtrelenebilmeli; liste yer koduna, plakaya veya girişe yakınlığa göre sıralanabilmeli. Etiket: enhancement
+Başlık: Park yeri detay kartı ekle. Açıklama: Bir yere tıklanınca konum, park süresi ve kalan süre gösterilmeli. Sürücü ekranında plaka kısmen gizlenmeli. Etiketler: enhancement, good first issue
+Başlık: README'ye yeni özellikleri ve kullanım adımlarını ekle. Açıklama: Arama, filtreleme ve detay kartı README'de anlatılmalı. Etiket: documentation
+
+Issue numaraları (#3, #4 gibi) açılış sırasına göre verilir, aşağıda kendi numaranla değiştir.
+
+3. Branch'ler ve push
+
+VS Code'da Ctrl + ö ile terminal aç (proje klasöründe).
+
+git checkout -b feature/arama
+
+arama-index.html dosyasını aç, içeriğin hepsini kopyala, projedeki index.html dosyasına yapıştır, kaydet (Ctrl + S). Sonra:
+
+git add index.html
+git commit -m "Arama özelliği eklendi (closes #3)"
+git push -u origin feature/arama
+
+Sonra ikinci branch için main'e geri dön, yoksa özellikler birbirine karışır:
+
+git checkout main
+git checkout -b feature/filtre-siralama
+
+filtre-index.html içeriğini index.html'e yapıştır, kaydet:
+
+git add index.html
+git commit -m "Filtreleme ve sıralama eklendi (closes #4)"
+git push -u origin feature/filtre-siralama
+
+Üçüncü branch:
+
+git checkout main
+git checkout -b feature/yer-detay
+
+detay-index.html içeriğini yapıştır, kaydet:
+
+git add index.html
+git commit -m "Park yeri detay kartı eklendi (closes #5)"
+git push -u origin feature/yer-detay
+
+Commit mesajındaki closes #3 GitHub'da issue ile commit'i bağlar. Birleştirince issue otomatik kapanır.
+
+4. İsteğe bağlı: birleştirme
+
+GitHub'da her branch için Compare & pull request → Create pull request → Merge yaparsan özellikler main'e girer. Üç branch aynı dosyayı değiştirdiği için ikinci birleştirmede çakışma çıkabilir. Bu durumda en kolayı hepsi-index.html içeriğini main'deki index.html'e yapıştırıp commit etmektir. Ödev "ilgili branch üzerinden GitHub'a gönderiniz" dediği için birleştirme şart değil, ama hocan sorarsa yapabilirsin.
+
+Hocaya gösterirken
+
+GitHub'da branch listesi, issue'lar (etiketli) ve her commit'in issue ile bağlantısı görünür. Özellikleri denemek için hepsi-index.html dosyasını tarayıcıda aç: arama kutusuna 34KL yaz, listeden "Dolu" filtresini seç, haritada bir yere tıkla.
+
+Bir komutta hata alırsan çıktıyı yapıştır, birlikte bakalım.
+
+ben- ne yapmalıyım
+
+Checking the GitHub sign-in authorization screen for VS Code.
+
+Bu ekran doğru ve güvenli, yeşil Authorize Visual-Studio-Code butonuna basabilirsin. Bu, GitHub'ın VS Code için resmi giriş ekranı. Sayfada uygulamanın GitHub tarafından işletildiği ve 9 yıl önce oluşturulduğu yazıyor. Altındaki https://vscode.dev adresi de VS Code'un kendi yönlendirme adresi.
+
+İstediği izinler (profil bilgisi, depolara erişim, workflow) VS Code'un depoyu clone etmesi ve push yapması için normal.
+
+Butona bastıktan sonra
+
+Tarayıcı "Visual Studio Code'u aç" gibi bir soru gösterir. Aç (Open) veya İzin ver de. İstersen kutuyu işaretleyip bir daha sorulmamasını sağlayabilirsin.
+VS Code'a dönünce sol alttaki kişi simgesine tıkla. Orada htcyagmur06 adının yazması giriş yaptığını gösterir.
+Sonra Ctrl + Shift + P yazıp Git: Clone komutuyla https://github.com/htcyagmur06/projemm.git adresini yapıştırarak projeyi indir.
+
+Tarayıcı VS Code'u açmazsa, VS Code'a girip Ctrl + Shift + P → GitHub: Sign in de, aynı işlemi baştan yaptırır. Bir sorun çıkarsa ne gördüğünü yaz.
+
+adımdan sonrasını anlamadım
+adım, projeyi GitHub'dan bilgisayarına indirmek. Buna clone denir. Önce bunu yap, sonra dosyalarda değişiklik yapabilirsin.
+
+1. Komut kutusunu aç
+VS Code'da klavyeden Ctrl + Shift + P tuşlarına aynı anda bas. Ekranın üstünde bir yazı kutusu açılır.
+
+2. Clone komutunu seç
+Kutuya Git: Clone yaz. Altında çıkan Git: Clone satırına tıkla.
+
+3. Adresi yapıştır
+Kutuya şu adresi yapıştırıp Enter'a bas:
+
+https://github.com/htcyagmur06/projemm.git
+
+Bu adresi GitHub'da deponun sayfasında yeşil Code butonuna basarak da görebilirsin.
+
+4. İndirme klasörü seç
+Bir pencere açılır ve projenin bilgisayarında nereye indirileceğini sorar. Masaüstü veya Belgeler gibi kolay bulacağın bir yer seç, Select as Repository Destination (veya Seç) butonuna bas.
+
+5. Projeyi aç
+Sağ altta "Would you like to open the cloned repository?" diye bir kutu çıkar. Open (Aç) butonuna tıkla.
+
+VS Code'un sol tarafında dosyaların listesi görünür: index.html, Program.cs, README.md ve diğerleri. Böylece proje bilgisayarında açılmış olur.
+
+Önemli: Clone etmeden önce GitHub'daki dosya adının index.html olduğundan emin ol. Hâlâ index.html.html yazıyorsa önce GitHub'da kalem simgesiyle adı düzelt, sonra clone et. Aksi halde bilgisayarına da yanlış adla iner.
+
+Bir sorun çıkarsa
+
+"Git not found" gibi bir hata çıkarsa Git kurulu değildir. git-scm.com/downloads adresinden indirip kur, VS Code'u kapatıp yeniden aç ve baştan dene.
+Giriş isterse Allow deyip GitHub hesabınla devam et.
+
+Projeyi açınca sol altta main yazısı görünmeli. Orası şu an hangi branch'te olduğunu gösterir. Bunu gördüğünde bana yaz, bir sonraki adım olan branch oluşturmaya geçelim.
+
+ben- şimdi ne yapıcam
+
+Arama kodunu index.html içine yapıştır
+Sohbetteki arama-index.html dosyasını indir ve Not Defteri ile aç. Ctrl+A ile hepsini seç, Ctrl+C ile kopyala. VS Code'da sol listeden index.html dosyasına tıkla, Ctrl+A ile içindekileri seçip Ctrl+V ile yapıştır, Ctrl+S ile kaydet. Dosya adının yanında beyaz nokta kalkmalı.
+
+Projeyi açtıysan sıradaki iş, ilk branch'i oluşturup arama özelliğini göndermek. Adımlar yukarıda.
+
+İki küçük not:
+
+Dosya adı: Önce GitHub'da ana dosyanın adı index.html olmalı. index.html.html kalmışsa VS Code'da da öyle görünür, dosyayı bulamazsan önce GitHub'da adı düzelt, sonra projeyi yeniden indir.
+Tarayıcıda deneme: VS Code'da dosyaya sağ tıklayıp "Reveal in File Explorer" de, sonra index.html'e çift tıkla, tarayıcıda açılır. Çalıştığını gördükten sonra commit et.
+
+Bu ilk branch bittiğinde GitHub'da feature/arama dalının göründüğünü kontrol et. Sonra aynı işlemi feature/filtre-siralama ve feature/yer-detay için tekrarlarız, onun adımlarını da istediğinde yazarım. Bir komutta hata alırsan çıktıyı buraya yapıştır.
+
+ben- neye basıcam ne yapmam gerek
+
+Şu an doğru yerdesin: sol altta feature/arama yazıyor ve soldaki listede index.html görünüyor. Sırayla şunları yap:
+
+1. Arama kodunu kopyala
+Bilgisayarında indirdiğin arama-index.html dosyasını sağ tıklayıp Birlikte aç → Not Defteri ile aç. Ctrl + A ile hepsini seç, Ctrl + C ile kopyala. Dosyayı indirmediysen sohbette daha önce gönderdiğim dosyalar arasından arama-index.html kartından indir.
+
+2. VS Code'da index.html'in içine yapıştır
+
+Soldaki listede index.html yazısına tıkla. Sağda dosya açılır.
+Kodun içine bir kere tıkla, Ctrl + A bas (eski içerik seçilir).
+Ctrl + V bas (arama kodu eskisinin yerine geçer).
+Ctrl + S ile kaydet.
+
+3. Çalıştığını kontrol et
+Sağ alttaki Go Live yazısına tıkla. Tarayıcıda sayfa açılır. Üstte "Plaka veya yer ara" kutusunu görmelisin. Kutuya 34KL yaz, haritada bir yer vurgulanıp diğerleri soluklaşıyorsa çalışıyor.
+
+4. GitHub'a gönder
+Alttaki terminale (şu an imleç yanıp sönen yere) sırayla yaz, her satırdan sonra Enter'a bas:
+
+git add index.html
+git commit -m "Arama özelliği eklendi (closes #3)"
+git push -u origin feature/arama
+
+#3 yerine kendi issue numaranı yaz. Issue'ları henüz açmadıysan şimdilik (closes #3) kısmını silip sadece "Arama özelliği eklendi" yazabilirsin.
+
+Hata çıkarsa
+
+Commit'te "Please tell me who you are" yazarsa şunları yazıp commit komutunu tekrarla: git config --global user.name "Adın Soyadın" ve git config --global user.email "github-eposta-adresin".
+Push sırasında giriş penceresi çıkarsa Allow veya Authorize de.
+
+Üstteki Welcome sekmesini kapatabilirsin, işimize yaramaz. Push bitince terminalde feature/arama -> feature/arama benzeri bir satır görürsün. Onu görünce yaz, sıradaki branch'e geçeriz.
+
+ben- vs codenin içindeki index.html dosyası zaten dolu
+
+Clarifying why index.html already has content.
+
+Dolu olması normal. Şu an içinde duran, aramanın olmadığı eski prototip. Yapman gereken, onu silip yerine arama özellikli yeni kodu koymak:
+
+VS Code'da index.html dosyasına tıkla ve kodun içine bir kere tıkla.
+Ctrl + A ile içindeki her şeyi seç.
+Ctrl + V ile yapıştır. Seçili olan eski kod silinir ve yerine yeni kod gelir.
+Ctrl + S ile kaydet.
+
+Yapıştırmadan önce arama-index.html dosyasını Not Defteri'nde açıp Ctrl + A, Ctrl + C ile kopyalamış olman gerekiyor. Panoya başka bir şey kopyaladıysan yapıştırma yanlış çıkar.
+
+Eski kodu kaybetmekten korkma. Şu an feature/arama adlı ayrı bir daldasın. Eski hali main dalında olduğu gibi duruyor, bir şey bozulursa geri dönülür.
+
+Doğru oldu mu kontrolü: Yapıştırıp kaydettikten sonra dosyanın içinde Ctrl + F ile aramaKutu yaz. Bir eşleşme görüyorsan arama kodu yerleşmiş demektir. Hiç eşleşme yoksa yanlış şey kopyalanmıştır, bu durumda Not Defteri'ndeki dosyayı yeniden kopyalayıp tekrar dene.
+
+Ardından Go Live ile sayfayı açıp üstte arama kutusunu görünce commit ve push adımlarına geçeriz.
+
+ben- tamam doğru olmuş sırada ne yapıcam
+
+Şimdi değişikliği kaydedip GitHub'a göndereceksin. VS Code'un altındaki terminale (imlecin yanıp sönen yere) tıkla ve komutları sırayla yaz. Her satırdan sonra Enter'a bas.
+
+1. Dosyayı pakete ekle
+
+git add index.html
+
+2. Commit et (değişikliğe not düş)
+
+git commit -m "Arama özelliği eklendi"
+
+Issue'ları açtıysan sonuna numara ekleyebilirsin, örneğin "Arama özelliği eklendi (closes #3)".
+
+3. GitHub'a gönder
+
+git push -u origin feature/arama
+
+Karşına çıkabilecekler
+
+"Please tell me who you are" hatası çıkarsa şunları yaz, sonra 2. adımdaki commit komutunu tekrarla:
+git config --global user.name "Adın Soyadın"
+git config --global user.email "github-eposta-adresin"
+Push sırasında bir giriş penceresi açılırsa Allow veya Authorize de.
+
+Başardığını nasıl anlarsın
+Terminalde sonlara doğru feature/arama -> feature/arama ve branch 'feature/arama' set up to track... gibi bir satır görürsün.
+
+GitHub'da repository sayfasını yenileyince "feature/arama had recent pushes" yazan sarı bir kutu çıkar, ayrıca sol üstteki main yazan dal menüsünden feature/arama'yı da görebilirsin.
+
+Bunu görünce yaz, ikinci branch olan feature/filtre-siralama için adımları vereyim. O sırada önce git checkout main ile ana dala dönmen gerekecek, onu da birlikte yaparız.
+
+ben- bu çıktı
+
+Bu bir hata değil. Terminalde Ctrl + S tuşuna basılmış, PowerShell bunu "geçmişte ara" komutu sanıp fwd-i-search moduna geçmiş. Dosyayı kaydetmek istediğinde imleç editörde değil terminaldeydi.
+
+1. Aramadan çık
+Klavyeden Esc tuşuna bas. Olmazsa Ctrl + C bas. fwd-i-search yazısı kaybolup normal PS C:\...\projemm> satırı dönmeli.
+
+2. Dosyanın gerçekten kaydedildiğinden emin ol
+Ctrl + S'nin terminale gittiğini düşünürsek, index.html kaydedilmemiş olabilir.
+
+VS Code'da soldan index.html dosyasına tıkla, kodun içine bir kere tıkla.
+Sonra Ctrl + S bas. Üstteki sekmede dosya adının yanında beyaz nokta varsa kaydedilmemiştir, Ctrl + S ile nokta kaybolur.
+
+3. Terminale dönüp değişikliği kontrol et
+Terminale tıkla ve şunu yaz:
+
+git status
+
+Çıktıda kırmızı renkle modified: index.html yazıyorsa değişiklik kayıtlı demektir. nothing to commit yazıyorsa dosya kaydedilmemiş, 2. adımı tekrarla.
+
+4. Commit ve push
+
+git add index.html
+git commit -m "Arama özelliği eklendi"
+git push -u origin feature/arama
+
+Kısayol kuralı: kaydetmek için imleç dosyanın içindeyken Ctrl + S, komut yazmak için terminale tıklıyorsun. git status çıktısını yazarsan birlikte kontrol edebiliriz.
+
+ben- devam edebiliriz
+
+İkinci branch için adımlar şöyle. Önce ilk push'un bittiğinden emin ol: terminalde git status yaz, nothing to commit, working tree clean görmelisin. Başka bir şey yazıyorsa bana yaz, devam etme.
+
+1. Ana dala dön ve yeni branch aç
+Terminale sırayla yaz:
+
+git checkout main
+git checkout -b feature/filtre-siralama
+
+main'e geçince index.html eski haline döner (aramasız). Bu normal, arama kodu feature/arama dalında duruyor.
+
+2. Filtre kodunu yapıştır
+
+Sohbetteki filtre-index.html dosyasını indir ve Not Defteri ile aç.
+Ctrl + A, Ctrl + C ile kopyala.
+VS Code'da index.html'e tıkla, kodun içine bir kere tıkla, Ctrl + A ve Ctrl + V yap.
+Kodun içindeyken Ctrl + S ile kaydet.
+
+3. Kontrol et
+Go Live ile aç. Haritanın altında "Park yeri listesi" bölümü, üstünde Tümü / Boş / Ayrıldı / Dolu butonları ve sağda Sırala menüsü görünmeli. "Dolu"ya basınca sadece dolu yerler kalmalı, sıralamayı "Plakaya göre" yapınca liste değişmeli.
+
+4. Commit ve push
+
+git add index.html
+git commit -m "Filtreleme ve sıralama eklendi"
+git push -u origin feature/filtre-siralama
+
+Üçüncü branch aynı düzende
+Bunu ikinci push bittikten sonra yap:
+
+git checkout main
+git checkout -b feature/yer-detay
+
+Sonra detay-index.html içeriğini index.html'e yapıştırıp kaydet, ardından:
+
+git add index.html
+git commit -m "Park yeri detay kartı eklendi"
+git push -u origin feature/yer-detay
+
+Bu sürümde haritada bir yere tıklayınca altta detay kartı açılmalı.
+
+Hepsi bitince GitHub'da main yazan dal menüsünü açtığında feature/arama, feature/filtre-siralama ve feature/yer-detay dallarını görmelisin. Bir adımda hata alırsan terminal çıktısını at. Issue'ları henüz açmadıysan onların metinleri de yukarıda, istersen birlikte açalım.
+
+filtre dosyasını az önce yazdırdığımız arama dosyasının devamına mı yapıştırıcaz
+
+Hayır, devamına değil, yerine yapıştıracaksın. Üç dosyanın her biri tek başına eksiksiz bir index.html'dir. filtre-index.html içinde arama kodu yok, sadece filtreleme ve sıralama var.
+
+Neden öyle?
+Her branch, ana dalın (main) üzerine tek bir özellik eklenmiş hali olacak. Böylece GitHub'da her dalın içine bakınca sadece o özelliği görürsün.
+
+Ne yapacaksın?
+
+git checkout main komutunu yazdığında index.html otomatik olarak ilk haline döner. Arama kodu görünmez, çünkü o feature/arama dalında kalmıştır.
+Sonra git checkout -b feature/filtre-siralama ile yeni dalı açarsın.
+index.html içinde Ctrl + A ile hepsini seçip filtre-index.html içeriğini yapıştırırsın. Eski içerik silinir, yenisi gelir.
+
+Yani arama dosyasının sonuna ekleme yapmıyorsun, sıfırdan yeni dosya içeriği koyuyorsun.
+
+Yapıştırdıktan sonra kontrol: Dosyada Ctrl + F ile siralaSec ara. Bir sonuç çıkmalı. aramaKutu ararsan sonuç çıkmamalı. İkisini de görüyorsan yanlışlıkla birleşik dosyayı yapıştırmışsındır.
+
+Üç özelliğin hepsi bir arada olsun istiyorsan: O iş en sona kalıyor. Üç branch'i GitHub'a gönderdikten sonra hepsi-index.html dosyasını ana dala (main) koyarak hepsini tek sayfada birleştirebilirsin. Ödev için branch'lerin ayrı olması yeterli.
+
+ben- index html içinde az önceki yazdığımız arama kodları var onları silicek miyim yani
+
+Checking whether the file's code needs removing.
+
+Evet, ama elle tek tek silmene gerek yok. Ctrl + A ile hepsini seçip yapıştırdığında hem arama kodu hem de eski içerik gider. Ondan önce kontrol etmen gereken bir şey var:
+
+1. Arama commit ve push edildi mi?
+Terminale git status yaz.
+
+nothing to commit, working tree clean yazıyorsa arama kodu kaydedilmiş demektir, devam et.
+modified: index.html yazıyorsa arama kodu henüz commit edilmemiş. Önce git add index.html, git commit -m "Arama özelliği eklendi" ve git push -u origin feature/arama komutlarını çalıştır.
+
+2. Ana dala dön
+
+git checkout main
+
+Bunu yazınca VS Code'daki index.html kendiliğinden eski haline döner. Arama kodunu silmene gerek kalmaz, kod feature/arama dalında güvende durur. Dosyada aramaKutu aratırsan artık bulamazsın, bu doğru.
+
+3. Yeni dalı aç
+
+git checkout -b feature/filtre-siralama
+
+4. Filtre kodunu yapıştır
+index.html içinde Ctrl + A ve filtre-index.html içeriğini Ctrl + V ile yapıştır, sonra Ctrl + S ile kaydet.
+
+Arama kodunu commit etmeden main'e geçmeye çalışırsan Git "değişiklikler kaybolabilir" diye uyarı verir veya kodu yeni dala taşır, bu yüzden 1. adımı atlama.
+
+ben- ne yapmam gerek
+
+Bu çıktı, feature/filtre-siralama dalındasın ve index.html içinde kaydedilmiş ama henüz commit edilmemiş bir değişiklik var demek. Filtre kodunu yapıştırdığın için bu beklenen bir durum, bir hata yok.
+
+1. Önce dosyanın doğru kod olduğunu kontrol et
+VS Code'da index.html içinde Ctrl + F ile ara:
+
+siralaSec yazınca bir sonuç çıkmalı.
+aramaKutu yazınca sonuç çıkmamalı.
+
+İkisi de böyleyse doğru kod yerinde, 2. adıma geç. aramaKutu da çıkıyorsa yanlış dosya yapıştırılmıştır. Bu durumda filtre-index.html içeriğini Ctrl + A ile seçilmiş eski kodun üzerine yeniden yapıştırıp Ctrl + S ile kaydet.
+
+2. Terminale sırayla yaz
+
+git add index.html
+git commit -m "Filtreleme ve sıralama eklendi"
+git push -u origin feature/filtre-siralama
+
+3. Başardığını kontrol et
+Push sonrası terminalde feature/filtre-siralama -> feature/filtre-siralama benzeri bir satır görürsün. Sonra git status yazarsan nothing to commit, working tree clean çıkmalı.
+
+Arama dalını da kontrol et
+GitHub'da repository sayfasında sol üstteki main yazan dal menüsünü aç. Listede feature/arama görünüyorsa arama push edilmiştir. Görünmüyorsa söyle, arama kodunu o dala nasıl göndereceğimizi birlikte düzeltiriz.
+
+Bu push bittiğinde sıra üçüncü branch'te, yani feature/yer-detay. Onu yapmaya hazır olunca yaz.
+
+bu neden çıktı
+
+Bu normal. Push yaparken Git, GitHub hesabına yazma izni olduğunu doğrulamak istiyor. Bu pencere Git Credential Manager'dan geliyor, VS Code'daki giriş ayrı bir şey olduğu için push sırasında bir kez daha soruyor. Bir hata yok.
+
+Ne yapacaksın
+
+Sign in with your browser butonuna tıkla.
+Tarayıcı açılır, GitHub'a zaten giriş yaptığın için çoğunlukla sadece bir onay sayfası görürsün. Yeşil Authorize butonuna bas. Şifre veya doğrulama kodu isterse gir.
+"Authentication succeeded" gibi bir yazı görünce tarayıcıyı kapatıp VS Code'a dön.
+Terminalde push devam eder. Birkaç saniye bekle, feature/filtre-siralama -> feature/filtre-siralama benzeri bir satır görmelisin.
+
+Tarayıcı açılmazsa Sign in with a code seçeneğini kullan. Ekranda bir kod ve bir bağlantı çıkar, bağlantıyı tarayıcıda açıp kodu yapıştırman yeterli.
+
+Bu giriş bir kez yapılınca bilgisayar hatırlar, sonraki push'larda (arama ve detay branch'leri dahil) bir daha sormaz.
+
+Push bitince terminal çıktısını veya GitHub'daki dal listesini yazarsan kontrol ederim.
+
+ben- ne yapicam
+
+Push başarılı. [new branch] feature/filtre-siralama -> feature/filtre-siralama satırı, dalın GitHub'a gittiğini gösteriyor. Terminalde çıkan "Create a pull request" bağlantısı şimdilik işine yaramaz, ödev için pull request şart değil.
+
+Sıra üçüncü branch'te, feature/yer-detay.
+
+1. Ana dala dön ve yeni branch aç
+
+git checkout main
+git checkout -b feature/yer-detay
+
+2. Detay kodunu yapıştır
+
+Sohbetteki detay-index.html dosyasını indir ve Not Defteri ile aç.
+Ctrl + A, Ctrl + C ile kopyala.
+VS Code'da index.html'e tıkla, kodun içine bir kere tıkla, Ctrl + A ve Ctrl + V yap.
+Kodun içindeyken Ctrl + S ile kaydet.
+
+3. Kontrol et
+Ctrl + F ile detayKapat ara, bir sonuç çıkmalı. siralaSec ve aramaKutu aratırsan sonuç çıkmamalı. Go Live ile sayfayı açıp haritada bir yere tıkla, altta detay kartı (konum, plaka, park süresi) görünmeli.
+
+4. Commit ve push
+
+git add index.html
+git commit -m "Park yeri detay kartı eklendi"
+git push -u origin feature/yer-detay
+
+Bittiğinde kontrol
+GitHub'da repository sayfasında sol üstteki main yazan dal menüsünü aç. Listede şunlar görünmeli:
+
+feature/arama
+feature/filtre-siralama
+feature/yer-detay
+
+Üçü de varsa branch ve kod kısmı tamamdır. Geriye issue'lar kalır (en az dört tane, açıklama ve etiketli). Onlar için GitHub'da Issues → New issue ekranını açıp, daha önce yazdığım başlık ve açıklamaları kullanabilirsin. İstersen onları da adım adım yapalım.
+
+ben- nerde main kısmı
+
+Ekranda main yazan buton, "Compare & pull request" kutusunun hemen altında, sol tarafta. Yanında bir dal simgesi ve küçük bir ok (▾) var.
+
+Dalları görmek için iki yol var
+
+main ▾ butonuna tıkla. Açılan listede dalların adları görünür.
+Yanındaki 5 Branches yazısına tıkla. Bu daha net bir liste açar ve her dalın ne zaman güncellendiği yazar.
+
+Şu an 5 dalın var. Listede main, feature/arama, feature/filtre-siralama ve (push ettiysen) feature/yer-detay görünmeli. Beşinci dal büyük ihtimalle daha önce açılmış başka bir dal, ödev için sorun değil.
+
+Bir dalın içeriğine bakmak için listeden o dala tıkla, dosya listesi o dalın haline döner. Örneğin feature/filtre-siralama'ya geçince index.html içinde filtre kodu olmalı. main'e dönünce eski hali görürsün.
+
+Üstteki sarı kutu feature/filtre-siralama dalının az önce push edildiğini söylüyor. Bu iyi bir işaret.
+
+Listede feature/yer-detay yoksa, üçüncü branch'in push'u henüz yapılmamış demektir. O zaman terminalde git checkout main ile başlayan adımları birlikte kontrol edelim. Yer-detay dalını da görürsen sıra issue'larda. Sayfanın üstünde Issues'ın yanında 6 yazıyor, yani zaten bazı issue'ların var. Onlara bakıp ödevin istediği dört tanesinin açıklama ve etiketli olup olmadığını kontrol edebiliriz.
+
+ben- böyle mi olması gerek
+
+Dal listesi kontrol ediliyor.
+
+Neredeyse doğru, ama liste kısa gösteriliyor. Yukarıda 4 dal var ama sayfada 5 Branches yazıyordu, yani dropdown hepsini göstermiyor.
+
+Listede görünenler
+
+main: ana dalın, doğru.
+feature/arama: ilk branch'in, doğru.
+5-menü-sistemi-kur ve features/book-filter: bunlar başka derslerden kalmış dallar. Silmene gerek yok, ödevi etkilemezler.
+
+Görünmeyen ama olması gerekenler
+
+feature/filtre-siralama: push başarılı olduğu için 5. dal bu olmalı, liste kısa olduğu için dropdown'da çıkmıyor.
+feature/yer-detay: henüz push etmediğin üçüncü branch.
+
+Kontrol etmek için
+Listenin en altındaki View all branches yazısına tıkla. Açılan sayfada feature/filtre-siralama dalını görürsen sorun yok. Yoksa söyle, birlikte bakarız.
+
+Sıradaki iş
+feature/yer-detay dalını oluşturup push etmen gerekiyor. Terminalde şu adımları yap:
+
+git checkout main
+git checkout -b feature/yer-detay
+
+Sonra detay-index.html içeriğini VS Code'daki index.html'e yapıştırıp kaydet (Ctrl + A, Ctrl + V, kodun içindeyken Ctrl + S), ardından:
+
+git add index.html
+git commit -m "Park yeri detay kartı eklendi"
+git push -u origin feature/yer-detay
+
+Bu bitince View all branches sayfasında ödevin istediği üç dalı (feature/arama, feature/filtre-siralama, feature/yer-detay) görmelisin. Üçü de varsa branch kısmı tamamdır.
+
+ben- bunlar var
+
+Branch kısmı tamam. Listede ödevin istediği üç dal var: feature/arama, feature/filtre-siralama ve feature/yer-detay. Diğer ikisi (5-menü-sistemi-kur, features/book-filter) başka derslerden kalmış, bırakabilirsin.
+
+İstersen hızlı bir doğrulama: Dal menüsünden feature/yer-detay'ı seçip index.html dosyasını aç, Ctrl + F ile detayKapat ara. Sonuç çıkıyorsa doğru kod orada.
+
+Sıradaki iş: en az dört issue
+
+Repository'nde Issues sekmesinde zaten 6 tane görünüyor, büyük ihtimalle eski derslerden kalmışlar. Ödev için yeni, açıklamalı ve etiketli dört tane aç.
+
+Nasıl açılır
+
+Issues → New issue'a tıkla.
+Title kutusuna başlığı, büyük kutuya açıklamayı yaz.
+Sağdaki Labels kısmına tıkla, etiketi seç.
+Yeşil Create (Submit new issue) butonuna bas.
+
+1. Arama
+
+Başlık: Park yerleri için arama özelliği ekle
+Açıklama: Sürücü plaka veya yer koduyla arama yapıp aracının ya da yerin haritadaki konumunu görebilmeli. Eşleşen yerler vurgulanmalı, diğerleri soluklaşmalı. Dal: feature/arama
+Etiket: enhancement
+
+2. Filtre ve sıralama
+
+Başlık: Park yerlerini duruma göre filtrele ve sırala
+Açıklama: Boş, ayrılmış ve dolu yerler filtrelenebilmeli. Liste yer koduna, plakaya, boş olanlara göre veya girişe yakınlığa göre sıralanabilmeli. Dal: feature/filtre-siralama
+Etiket: enhancement
+
+3. Detay kartı
+
+Başlık: Park yeri detay kartı ekle
+Açıklama: Haritada bir yere tıklayınca konum, park süresi ve kalan süre gösterilmeli. Sürücü ekranında plaka kısmen gizlenmeli. Dal: feature/yer-detay
+Etiketler: enhancement, good first issue
+
+4. Dokümantasyon
+
+Başlık: README'ye yeni özellikleri ve kullanım adımlarını ekle
+Açıklama: Arama, filtreleme ve detay kartı README'de anlatılmalı. Her özelliğin hangi branch'te geliştirildiği belirtilmeli.
+Etiket: documentation
+
+Etiket listesinde enhancement ve documentation hazır gelir, oluşturmana gerek yok.
+
+Sonra hocaya gösterecek yapı hazır olur: üç ayrı branch, etiketli ve açıklamalı dört issue, VS Code'dan push edilmiş commit'ler. Bir de isteğe bağlı olarak her branch için pull request açıp main'e birleştirebilirsin. Zorunlu değil, istersen adımlarını yazarım.
+
+Issue'ları açtıktan sonra ekran görüntüsünü atarsan etiket ve açıklamaların doğru görünüp görünmediğine birlikte bakarız.
+
+issuesleri yaptım
+
+Ödevin maddelerini sırayla kontrol edelim:
+
+İstenen	Durum
+GitHub hesabı VS Code'a bağlı	Tamam
+En az dört issue (açıklama ve etiketli)	Yaptın, aşağıdaki kontrole bak
+En az iki branch	Üç tane var
+Arama özelliği	feature/arama
+Filtreleme ve sıralama	feature/filtre-siralama
+Yeni kullanıcı etkileşimi	feature/yer-detay (tıklayınca detay kartı)
+İlgili branch üzerinden push	Yapıldı
+
+Issue'ları hızlıca kontrol et. Issues sekmesinde dört yeni issue'nun her birinin başlığının yanında renkli etiketi (enhancement, documentation gibi) görünmeli. Açıklaması boş olan varsa issue'ya tıklayıp sağ üstteki ... menüsünden Edit ile ekleyebilirsin.
+
+Branch'leri issue'larla bağlamak istersen (isteğe bağlı ama güzel görünür). Commit mesajlarına closes #numara yazmadığımız için issue'lar kendiliğinden bağlanmadı. Bunu pull request ile yapabilirsin:
+
+GitHub'da Pull requests → New pull request'e tıkla.
+compare olarak feature/arama'yı seç, Create pull request'e bas.
+Açıklama kutusuna Closes #numara yaz (arama issue'sunun numarasını). Numarayı Issues sayfasında başlığın yanındaki # işaretinden görürsün.
+Aynısını diğer iki branch için de yap.
+
+Pull request'leri birleştirmen (Merge) şart değil. Üç branch aynı dosyayı değiştirdiği için ikinci birleştirmede çakışma çıkabilir. Hepsini tek sayfada birleştirmek istersen main'deki index.html içeriğine hepsi-index.html dosyasını yapıştırıp commit etmen yeterli.
+
+Dördüncü issue'yu gerçekten kapatmak için README'ye yeni özellikleri anlatan kısa bir bölüm eklemen gerekir. İstersen o bölümü senin için yazayım.
+
+Hocan sunumda büyük ihtimalle şunlara bakacak: branch listesi, issue'lar, her branch'teki commit ve canlı veya yerel olarak çalışan sayfa. Herhangi birinin ekran görüntüsünü atarsan doğru görünüp görünmediğini kontrol edebilirim.
+
+ben- benim uygulamamı son halini yükler misin
+
+GitHub hesabına erişemediğim için dosyayı senin yerine yükleyemem. Uygulamanın son hali hepsi-index.html dosyası. Arama, filtreleme/sıralama ve detay kartı bunun içinde bir arada. Kodun sözdizimini kontrol ettim ama tarayıcıda çalıştırıp deneyemedim, o yüzden yüklemeden önce bir kez aç ve dene.
+
+Önce dene: Dosyayı indirip çift tıklayarak tarayıcıda aç. Şunlar çalışmalı:
+
+Üstteki kutuya 34KL yazınca bir yer vurgulanır, diğerleri soluklaşır.
+Altta "Park yeri listesi"nde Tümü/Boş/Dolu filtreleri ve Sırala menüsü değişiklik yapar.
+Haritada bir yere tıklayınca detay kartı açılır.
+Giriş / Çıkış sekmesinden 34 ABC 123 ile giriş yapınca yerin etrafı yanıp söner.
+
+Ana dala yüklemek için (VS Code)
+
+git checkout main
+
+VS Code'da index.html'e tıkla, Ctrl + A ile eski kodu seç, hepsi-index.html içeriğini Ctrl + V ile yapıştır. Kodun içindeyken Ctrl + S ile kaydet. Sonra terminale:
+
+git add index.html
+git commit -m "Arama, filtreleme ve detay kartı birleştirildi"
+git push origin main
+
+Bu işlemden sonra main dalında tüm özellikler olur, ayrı dallarda ise ödevin istediği tek tek geliştirmeler durmaya devam eder. GitHub Pages'i açtıysan birkaç dakika sonra canlı sayfa da güncellenir (Ctrl + F5 ile yenile).
+
+Bunu yaparken "Please enter a commit message" veya birleştirme çakışması gibi bir şey görürsen terminal çıktısını at.
+
+Eksik kalan tek şey: README'ye bu üç yeni özelliği anlatan kısa bir bölüm eklemek (dördüncü issue). İstersen o metni yazayım.
+
+Hepsi index
+Kod
+·HTML
+
+ben- readme için bana kısa öz paragraf oluştur
+
+Aşağıdaki bölümü README'nin sonuna ekleyebilirsin:
+
+markdown
+## Yeni Özellikler
+
+Projeye üç yeni kullanıcı özelliği eklendi. **Arama** özelliğiyle (`feature/arama`) sürücüler plaka veya yer koduyla arama yapabilir, eşleşen park yerleri haritada vurgulanırken diğerleri soluklaşır. **Filtreleme ve sıralama** özelliğiyle (`feature/filtre-siralama`) park yerleri boş, ayrılmış ve dolu olarak filtrelenebilir; liste yer koduna, plakaya, boş olanlara göre veya girişe yakınlığa göre sıralanabilir. **Park yeri detay kartı** (`feature/yer-detay`) ise haritada bir yere tıklandığında konumu, park süresini ve kalan süreyi gösterir; sürücü ekranında gizlilik için plaka kısmen maskelenir. Her özellik ayrı bir branch üzerinde geliştirilmiştir.
+
+README'ye nasıl eklersin
+
+VS Code'da main dalındayken README.md dosyasını aç, en alta yapıştır, Ctrl + S ile kaydet.
+Terminale sırayla yaz:
+git add README.md
+git commit -m "README'ye yeni özellikler eklendi"
+git push origin main
+
+GitHub'da dördüncü issue'yu (README güncelleme) açıp commit mesajına closes #numara yazarsan, push sonrası o issue otomatik kapanır. Numarayı Issues sayfasında başlığın yanındaki # işaretinden görebilirsin.
+
+ben- madde madde yazabilir misin
+
+Aşağıdaki bölümü README'nin sonuna ekleyebilirsin:
+
+markdown
+## Yeni Özellikler
+
+- **Arama** (`feature/arama`): Plaka veya yer koduyla arama yapılır. Eşleşen park yerleri haritada vurgulanır, diğerleri soluklaşır.
+- **Filtreleme** (`feature/filtre-siralama`): Park yerleri boş, ayrılmış ve dolu olarak filtrelenir.
+- **Sıralama** (`feature/filtre-siralama`): Liste yer koduna, plakaya, boş olanlara göre veya girişe yakınlığa göre sıralanır.
+- **Park yeri detay kartı** (`feature/yer-detay`): Haritada bir yere tıklayınca konum, park süresi ve kalan süre gösterilir.
+- **Plaka gizliliği** (`feature/yer-detay`): Sürücü ekranında plaka kısmen maskelenir (örnek: 34 •• 4821).
+- **Geliştirme yöntemi:** Her özellik ayrı bir branch üzerinde geliştirilmiş ve ilgili issue ile takip edilmiştir.
+
+Ekleme adımları aynı: README.md dosyasını aç, en alta yapıştır, Ctrl + S ile kaydet, sonra terminalde git add README.md, git commit -m "README'ye yeni özellikler eklendi" ve git push origin main komutlarını çalıştır.
+
+ben- bi sorun var mı en son kontrol amaçlı bakmak istedim
+
+Branch'ler tamam, ama README değişikliği hiç commit edilmemiş.
+
+Doğru giden kısım: feature/yer-detay push edilmiş ([new branch] feature/yer-detay -> feature/yer-detay). Üç özellik dalı da GitHub'da.
+
+Sorun: Terminalde nothing to commit, working tree clean yazıyor. Bu, README.md dosyasında kayıtlı bir değişiklik olmadığı anlamına geliyor. Ya yeni bölümü yapıştırmamışsın ya da Ctrl + S ile kaydetmemişsin. Ayrıca bu komutları main yerine feature/yer-detay dalında çalıştırmışsın. Sonuncu satırdaki git push origin main de "Everything up-to-date" demiş, çünkü main'e gönderilecek bir şey yok.
+
+Düzeltmek için
+
+Terminalde main dalına geç:
+git checkout main
+VS Code'da README.md dosyasını aç, en alta kaydırıp madde madde "Yeni Özellikler" bölümünü yapıştır. Kodun içindeyken Ctrl + S ile kaydet. Sekmedeki dosya adının yanında beyaz nokta kalmamalı.
+Terminale yaz:
+git status
+
+modified: README.md yazıyorsa değişiklik kayıtlı demektir.
+4. Sonra:
+
+git add README.md
+git commit -m "README'ye yeni özellikler eklendi"
+git push origin main
+
+Commit mesajında tırnak içindeki README'ye yazımına dikkat et. Önceki denemede README' yazmışsın, bu tek başına sorun çıkarmaz ama mesajı anlamsız yapar.
+
+Son kontrol: GitHub'da repository ana sayfasını yenile. README'nin altında "Yeni Özellikler" bölümü görünüyorsa tamamdır. Birleşik uygulamayı da main'de istiyorsan, hepsi-index.html içeriğini index.html'e yapıştırıp aynı üç komutla (git add index.html, commit, git push origin main) gönderebilirsin, ama ödev için şart değil.
+
+ben- terminalde main dallı nerde ki
+
+Terminalde hangi dalda olduğunuzu kontrol ediliyor.
+
+Terminalde dal adı görünmez, satırda sadece klasör yolu yazar (PS C:\Users\...\projemm>). Hangi dalda olduğunu iki yoldan görebilirsin.
+
+1. VS Code'un sol altı (en kolayı)
+Pencerenin en altındaki mavi veya koyu çubukta, sol tarafta dal simgesinin yanında dalın adı yazar. Şu an feature/yer-detay yazıyor olmalı. main'e geçince orası main olur.
+
+2. Terminalde komutla
+
+git branch
+
+Çıkan listede yıldız (*) olan satır, şu an bulunduğun daldır. Örneğin:
+
+  feature/arama
+  feature/filtre-siralama
+* feature/yer-detay
+  main
+
+main'e geçmek için
+
+git checkout main
+
+Switched to branch 'main' yazısını görürsün ve sol alt çubuk main olur. README'yi eklemek için önce bunu yapman gerekiyor, ardından README.md dosyasını açıp yeni bölümü yapıştır ve Ctrl + S ile kaydet.
+
+main'e geçince index.html eski haline dönecek (ne arama ne filtre ne detay). Bu normal, o kodlar kendi dallarında güvende duruyor.
+
+ben- böyle bisiler oldu doğru mu
+
+Bir hata yok, ama iki ayrı şey olmuş.
+
+1. README henüz değişmedi. Terminalde On branch feature/yer-detay ve nothing to commit, working tree clean yazıyor. Yani hâlâ feature/yer-detay dalındasın ve README.md içinde kayıtlı yeni bir değişiklik yok. Önce main'e geçip README'yi orada düzenlemen gerekiyor.
+
+2. Push reddedilmiş (rejected ... fetch first). Bu bir hata değil, bir uyarı. GitHub'daki main dalında, bilgisayarında olmayan değişiklikler var. Büyük ihtimalle önceden GitHub sayfasından kalem simgesiyle README veya index.html düzenlediğin içindir. Git, "önce onları indir, sonra gönder" diyor. Hiçbir şey kaybolmadı.
+
+Sırayla yap
+
+main'e geç:
+git checkout main
+GitHub'daki yeni değişiklikleri indir:
+git pull origin main
+
+Fast-forward veya Already up to date yazması normal. Bir yazı düzenleyici açılırsa Ctrl + S ile kaydedip sekmesini kapat.
+
+VS Code'da README.md dosyasını aç, en alta "Yeni Özellikler" bölümünü yapıştır ve kodun içindeyken Ctrl + S ile kaydet.
+Kontrol et:
+git status
+
+modified: README.md yazmalı.
+
+Gönder:
+git add README.md
+git commit -m "README'ye yeni özellikler eklendi"
+git push origin main
+
+Son satırda main -> main gibi bir çıktı görürsen başarılıdır. GitHub'da ana sayfayı yenilediğinde README'nin altında "Yeni Özellikler" bölümü görünür.
+
+Bu sefer git pull veya git push bir hata verirse çıktıyı buraya at.
+
+ben- ama ben readme kısmını düzenledim ki
+
+Sorun yok, bu aslında her şeyi açıklıyor. README'yi GitHub sayfasından (kalem simgesiyle) düzenleyip kaydettiğin için main dalı GitHub'da güncellendi, bilgisayarındaki kopyanın ise haberi yok. Önceki git push hatası da bu yüzden çıkmıştı: GitHub'daki main'de, bilgisayarında olmayan bir commit vardı. Hata zararsızdı, bir şey kaybolmadı.
+
+Ekran görüntüsünde "Yeni Özellikler" bölümü, madde madde ve branch adlarıyla README'de görünüyor, yani README kısmı tamam. Tekrar yazmana veya push etmene gerek yok.
+
+Yapman gereken tek şey (isteğe bağlı ama düzenli olur): bilgisayarındaki kopyayı GitHub'la eşitlemek.
+
+git checkout main
+git pull origin main
+
+Bundan sonra VS Code'da main dalında README.md dosyasını açtığında aynı bölümü orada da görürsün. Böylece ileride yerelden git push origin main yaptığında reddedilmez.
+
+Son kontrol listesi
+
+Üç branch (feature/arama, feature/filtre-siralama, feature/yer-detay) GitHub'da var.
+Dört issue açıldı. Dördüncüsü README ile ilgili olduğu için, README'yi güncellediğine göre o issue'yu kapatabilirsin: issue'ya gir, en alttaki Close issue butonuna bas.
+README'de yeni özellikler yazıyor.
+
+Hocan sorarsa şunu söyleyebilirsin: özellikler VS Code'da yerel olarak geliştirilip ilgili branch'lerden push edildi, README ise GitHub arayüzünden düzenlendi. İkisi de normal bir çalışma biçimi.
+
+ben- bunlar oldu
+
+Her şey doğru gitti. git pull sırasında Fast-forward ve README.md | 9 +++++++++ yazıyor. Yani GitHub'da düzenlediğin README (9 satır eklenmiş) bilgisayarına indi ve main dalın artık GitHub'la aynı. Hata yok.
+
+Şu an durum
+
+Bilgisayarındaki main ile GitHub'daki main eşit. Push etmene gerek yok.
+VS Code'da README.md dosyasını açarsan "Yeni Özellikler" bölümünü orada da görürsün.
+main'e geçtiğin için index.html eski haline döndü (arama, filtre, detay yok). Bu normal, o kodlar kendi dallarında duruyor.
+
+Ödev kontrol listesi
+
+Hesap VS Code'a bağlı ve push'lar VS Code'dan yapıldı.
+Dört issue açıklamalı ve etiketli. Dördüncü README issue'sunu Close issue ile kapatabilirsin.
+Üç branch (feature/arama, feature/filtre-siralama, feature/yer-detay) GitHub'da.
+Arama, filtreleme/sıralama ve yeni etkileşim (detay kartı) ilgili branch'lerden gönderildi.
+README güncel.
+
+Hocaya gösterirken GitHub'da şunları açık tut: branch listesi, Issues sekmesi (etiketli hâlde), her branch'in commit'i ve README. Özellikleri canlı göstermek için ilgili branch'i VS Code'da git checkout feature/arama gibi bir komutla açıp Go Live ile çalıştırabilir, ya da hepsi bir arada görünen hepsi-index.html dosyasını tarayıcıda açabilirsin.
+
+Ödev tamam sayılır. Hocanın soracağı bir şeye hazırlanmak ya da sunum notu hazırlamak istersen yaz.
+
+ben- ben şimdii yapay zeka konuşmalarımı ai_log_md bölmesine yazmam gerek bunları da vs code üzerinden branch edicem mi
+
+Zorunlu değil. Branch açmak yalnızca ödevinde "ayrı bir branch'ten gönderin" yazıyorsa gerekir. Yazmıyorsa main dalında düzenleyip doğrudan push edebilirsin. Ödev metnine bir bak. Branch isteniyorsa 2. yolu kullan.
+
+1. Doğrudan main'de (en kolayı)
+Terminalde main dalında olduğundan emin ol (git checkout main), sonra GitHub'daki en son hali indir:
+git pull origin main
+VS Code'da soldaki listeden ai_log_md dosyasını aç.
+Yapay zeka konuşmalarını içine yapıştır ve Ctrl + S ile kaydet. Önce kodun içine tıkla, yoksa Ctrl + S terminale gider.
+Terminale sırayla yaz:
+git add ai_log_md
+git commit -m "AI konuşma kayıtları eklendi"
+git push origin main
+2. Ayrı branch ile
+
+Aynı adımlar, sadece başta yeni bir dal açarsın:
+
+git checkout main
+git pull origin main
+git checkout -b docs/ai-log
+
+Dosyayı düzenle, kaydet, sonra:
+
+git add ai_log_md
+git commit -m "AI konuşma kayıtları eklendi"
+git push -u origin docs/ai-log
+Dikkat edeceklerin
+Dosya adı: Dosyanın adı ai_log_md, sonunda .md yok. Bu adı hocan veya ödev yönergesi istediyse olduğu gibi bırak. Sadece sen yanlışlıkla böyle yazdıysan ai_log.md yapabilirsin, ama emin değilsen dokunma. Uzantısız dosya GitHub'da düzgün biçimlenmiş görünmez, düz metin olarak açılır.
+GitHub'dan düzenleme: Dosyayı daha önce GitHub'da düzenlediysen önce git pull origin main yapmayı unutma, yoksa push'ta yine "rejected" hatası alırsın.
+Konuşmaları nasıl alırsın: Sohbet ekranında yazıları seçip kopyalayabilir ve dosyaya yapıştırabilirsin. Ödevin istediği biçim varsa (tarih, hangi araç, ne için kullandığın gibi) ona uy.
+
+Ödev yönergesinde ai_log_md için nasıl bir format istendiğini yazarsan ona göre bir şablon hazırlayabilirim.
+
+ben- yapmam iyi olur mu peki bunu
+
+Evet, yapman iyi olur. "Yapay zeka konuşmalarımı yazmam gerek" demen, ödevin bunu senden istediğini gösteriyor. İstenen bir şeyi yapmamak eksik teslim sayılır. İstenmese bile yapmanı öneririm, çünkü:
+
+Dürüst ve şeffaf görünürsün. Kodların büyük kısmı yapay zeka yardımıyla çıktı. Bunu açıkça kayda geçirmek, hocanın gözünde seni korur. Saklanan bir yapay zeka kullanımı sorun olabilir, belgelenmiş kullanım genelde sorun olmaz.
+Emeğin görünür olur. Konuşmalarda hangi soruları sorduğun, neleri denediğin, hataları nasıl düzelttiğin kayıtlı olur. Bu, işi gerçekten yaptığının kanıtı.
+Kendine de faydası olur. İleride "bu kodu neden böyle yazdık?" diye dönüp bakabilirsin.
+
+Yaparken dikkat et
+
+Tamamını yapıştırmak zorunda değilsin. Ödev yönergesinde format varsa ona uy. Yoksa her kayıt için tarih, hangi aracı kullandığın, ne istediğin ve ne işe yaradığı yazan kısa bir özet de yeterli olabilir. Hangisinin kabul edildiğini hocana sorabilirsin.
+Kişisel bilgileri çıkar. Konuşmalarda e-posta adresi, şifre, token gibi bir şey varsa GitHub'a göndermeden sil. Repository herkese açık (Public).
+Kodu anlamaya çalış. Hoca sunumda "bu kod ne yapıyor?" diye sorabilir. Yapay zekadan gelen kodu açıklayabiliyorsan sorun yok. Önceki mesajlarda sana soru-cevap hazırlığı için temel kodları anlatmıştım, ona tekrar bakabilirsin.
+
+Küçük bir şablon, format belirtilmediyse kullanabilirsin:
+
+## Kayıt 1
+- Tarih: 
+- Araç: Claude
+- Ne istedim: Proje fikrini değerlendirmesini
+- Aldığım sonuç: 
+- Ne yaptım:
+
+Ödev yönergesinde ai_log_md için özel bir format yazıyorsa buraya yapıştır, ona göre düzenleyeyim.
+
+
 
 
 
