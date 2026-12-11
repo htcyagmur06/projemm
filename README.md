@@ -114,6 +114,15 @@ Okunan plaka, kullanıcıya teyit ettirilir ve regex ile doğrulanır. Böylece 
 - Otopark içi trafikte ve gürültüde azalma
 - İşletmeler için doluluk takibi ve kayıt altına alınmış giriş-çıkış verisi
 - Sensör gibi eklemelere uygun, genişletilebilir bir altyapı
+  
+## Yeni Özellikler
+
+- **Arama** (`feature/arama`): Plaka veya yer koduyla arama yapılır. Eşleşen park yerleri haritada vurgulanır, diğerleri soluklaşır.
+- **Filtreleme** (`feature/filtre-siralama`): Park yerleri boş, ayrılmış ve dolu olarak filtrelenir.
+- **Sıralama** (`feature/filtre-siralama`): Liste yer koduna, plakaya, boş olanlara göre veya girişe yakınlığa göre sıralanır.
+- **Park yeri detay kartı** (`feature/yer-detay`): Haritada bir yere tıklayınca konum, park süresi ve kalan süre gösterilir.
+- **Plaka gizliliği** (`feature/yer-detay`): Sürücü ekranında plaka kısmen maskelenir (örnek: 34 •• 4821).
+- **Geliştirme yöntemi:** Her özellik ayrı bir branch üzerinde geliştirilmiş ve ilgili issue ile takip edilmiştir.
 
 ## Proje Hakkında
 
