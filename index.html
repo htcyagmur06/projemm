@@ -62,6 +62,12 @@ li.w{color:var(--busy)}
 @media(prefers-reduced-motion:reduce){.mine{animation:none}}
 .mine-banner{background:var(--btn);color:var(--btnink);border-radius:8px;padding:12px 14px;margin-bottom:12px;font-size:17px}
 .mine-banner span{font-weight:700}
+.spot.sel{box-shadow:inset 0 0 0 4px #fff}
+.detay{position:relative}
+.detay dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0 0}
+.detay dt{color:var(--mute)}
+.detay dd{margin:0;font-weight:500}
+.detay .kapat{position:absolute;top:12px;right:12px}
 </style>
 </head>
 <body>
@@ -88,6 +94,12 @@ li.w{color:var(--busy)}
   <span><i style="background:var(--busy)"></i>✕ Dolu (çizgili)</span>
 </div>
 
+<section class="panel detay hidden" id="detay" aria-live="polite">
+  <button class="btn small kapat" id="detayKapat" type="button">Kapat ✕</button>
+  <h2 id="detayBaslik"></h2>
+  <dl id="detayIc"></dl>
+  <p class="hint" id="detayIpucu" style="margin:10px 0 0"></p>
+</section>
 <section id="v-driver" class="panel">
   <h2>Anlık durum</h2>
   <p class="hint" style="margin:0">Gerçekte bu ekran sürücünün telefonunda açılır. Harita her saniye güncellenir. Giriş için plakanızı kapıdaki görevliye veya kiosk'a bildirin; size otomatik yer atanır.</p>
@@ -120,7 +132,7 @@ const TIMEOUT=60; // saniye (demo)
 const RX=/^(0[1-9]|[1-7][0-9]|8[01])[A-Z]{1,3}\d{2,4}$/;
 const spots=[];
 for(let i=1;i<=20;i++)spots.push({code:'A-'+String(i).padStart(2,'0'),st:'free',plate:'',until:0});
-['34KL4821','06AB123','35DE7710','16TR905','41FG332','07YU2204','01MN556','34ZZ1907'].forEach((p,k)=>{const s=spots[[1,3,4,8,11,13,16,18][k]];s.st='busy';s.plate=p});
+['34KL4821','06AB123','35DE7710','16TR905','41FG332','07YU2204','01MN556','34ZZ1907'].forEach((p,k)=>{const s=spots[[1,3,4,8,11,13,16,18][k]];s.st='busy';s.plate=p;s.since=Date.now()-(k+1)*7*60000});
 const logs=[];let mySpot=null;let view='driver';
 const $=id=>document.getElementById(id);
 const fmt=p=>{const m=p.match(/^(\d{2})([A-Z]+)(\d+)$/);return m?m.join(' ').replace(/^(\d+) /,'$1 ').replace(/(\D) (\d)/,'$1 $2'):p};
@@ -171,7 +183,7 @@ function enter(){
   if(spots.some(s=>s.plate===p&&s.st!=='free'))return say(pretty(p)+' zaten içeride. İkinci giriş reddedildi.','err'),log(pretty(p)+' için çift giriş denemesi.',true),render();
   const s=spots.find(x=>x.st==='free');
   if(!s)return say('Otopark dolu. Giriş reddedildi.','err'),log('Kapasite dolu, giriş reddedildi: '+pretty(p),true),render();
-  s.st='wait';s.plate=p;s.until=Date.now()+TIMEOUT*1000;mySpot=s.code;
+  s.st='wait';s.plate=p;s.until=Date.now()+TIMEOUT*1000;mySpot=s.code;s.since=Date.now();
   say('Size '+s.code+' ayrıldı. '+TIMEOUT+' saniye içinde park edin.','ok');log(pretty(p)+' girdi, '+s.code+' atandı.');render();
 }
 function exit(){
@@ -198,8 +210,33 @@ setInterval(()=>{
   spots.forEach(s=>{if(s.st==='wait'&&Date.now()>=s.until){log(s.code+' süresi doldu, yer boşa çıktı ('+pretty(s.plate)+').',true);s.st='free';s.plate='';s.until=0;ch=true}});
   render();
 },1000);
+// ---- YER DETAY KARTI (tıklama etkileşimi) ----
+var secili=null;
+function maske(p){const m=(p||'').match(/^(\d{2})([A-Z]+)(\d+)$/);return m?m[1]+' '+'•'.repeat(m[2].length)+' '+m[3]:(p||'')}
+function detayCiz(){
+  const el=$('detay'),s=spots.find(x=>x.code===secili);
+  document.querySelectorAll('#lot .spot').forEach((b,j)=>b.classList.toggle('sel',!!s&&spots[j].code===secili));
+  if(!s){el.classList.add('hidden');return}
+  const DUR={free:'Boş',wait:'Ayrıldı, araç bekleniyor',busy:'Dolu'},i=spots.indexOf(s);
+  const satir=(a,b)=>'<dt>'+a+'</dt><dd>'+b+'</dd>';
+  let h=satir('Konum',(i<10?'Üst':'Alt')+' sıra, girişten '+(i%10+1)+'. yer');
+  if(s.st!=='free')h+=satir('Plaka',view==='driver'?maske(s.plate):pretty(s.plate));
+  if(s.since&&s.st!=='free')h+=satir('Park süresi',Math.max(1,Math.round((Date.now()-s.since)/60000))+' dk');
+  if(s.st==='wait')h+=satir('Kalan süre',Math.max(0,Math.ceil((s.until-Date.now())/1000))+' sn');
+  el.classList.remove('hidden');
+  $('detayBaslik').textContent=s.code+' · '+DUR[s.st];
+  $('detayIc').innerHTML=h;
+  $('detayIpucu').textContent=s.st==='free'?'Bu yer boş. Girişte plakanızı bildirirseniz size bir yer atanır.':s.st==='wait'?'Bu yer bir araç için ayrıldı; süre dolarsa tekrar boşalır.':'Bu yer dolu. Sürücü ekranında plaka gizlenir.';
+}
+$('lot').addEventListener('click',e=>{
+  const b=e.target.closest('.spot');if(!b||view==='admin')return;
+  const i=[...document.querySelectorAll('#lot .spot')].indexOf(b);if(i<0)return;
+  secili=secili===spots[i].code?null:spots[i].code;render();
+});
+$('detayKapat').onclick=()=>{secili=null;render()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&secili){secili=null;render()}});
+const _rD=render;render=function(){_rD();detayCiz()};
 log('Sistem başlatıldı, 8 araç içeride.');render();
 </script>
 </body>
 </html>
-
