@@ -62,12 +62,29 @@ li.w{color:var(--busy)}
 @media(prefers-reduced-motion:reduce){.mine{animation:none}}
 .mine-banner{background:var(--btn);color:var(--btnink);border-radius:8px;padding:12px 14px;margin-bottom:12px;font-size:17px}
 .mine-banner span{font-weight:700}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.search{flex:1 1 220px;font:500 17px Barlow,system-ui,sans-serif;letter-spacing:0;text-transform:none;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.sres{width:100%;font-size:15px;color:var(--mute);min-height:22px}
+.spot.dim{opacity:.28}
+.spot.found{outline:4px solid #fff;outline-offset:-6px;box-shadow:0 0 0 3px var(--wait);z-index:2}
+.tools{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 12px;border-radius:999px;font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.sel{padding:8px 10px;border:2px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.spot.sel{box-shadow:inset 0 0 0 4px #fff}
+.detay{position:relative}
+.detay dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0 0}
+.detay dt{color:var(--mute)}
+.detay dd{margin:0;font-weight:500}
+.detay .kapat{position:absolute;top:12px;right:12px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div><h1>AkıllıPark</h1><p>Otoparka girmeden önce boş yeri gör.</p></div>
+  <div><h1>AkıllıPark</h1><p>Otoparka girmeden önce boş yeri gör.</p><a class="btn small" href="admin.html" style="display:inline-block;margin-top:8px;text-decoration:none">⚙ Yönetim paneli</a></div>
   <div class="count"><span id="cnt">0</span><small id="cntlbl">boş yer</small></div>
 </header>
 <nav role="tablist">
@@ -76,6 +93,7 @@ li.w{color:var(--busy)}
   <button role="tab" data-v="admin" aria-selected="false">Yönetici</button>
 </nav>
 
+<div class="toolbar"><input class="search" id="aramaKutu" type="search" placeholder="Plaka veya yer ara (örn. 34KL veya A-09)" aria-label="Plaka veya yer ara" autocomplete="off"><button class="btn" id="aramaTemizle" type="button">Temizle</button><div class="sres" id="sres" role="status"></div></div>
 <div class="mine-banner hidden" id="mineBanner" role="status"></div>
 <div class="lot" id="lot" aria-label="Park yeri haritası">
   <div class="row" id="rowA"></div>
@@ -88,6 +106,20 @@ li.w{color:var(--busy)}
   <span><i style="background:var(--busy)"></i>✕ Dolu (çizgili)</span>
 </div>
 
+<section class="panel detay hidden" id="detay" aria-live="polite">
+  <button class="btn small kapat" id="detayKapat" type="button">Kapat ✕</button>
+  <h2 id="detayBaslik"></h2>
+  <dl id="detayIc"></dl>
+  <p class="hint" id="detayIpucu" style="margin:10px 0 0"></p>
+</section>
+<section class="panel" id="listPanel">
+  <h2>Park yeri listesi</h2>
+  <div class="tools">
+    <div class="chips" id="chips" role="group" aria-label="Duruma göre filtrele"></div>
+    <label>Sırala: <select class="sel" id="siralaSec"><option value="kod">Yer koduna göre</option><option value="durum">Önce boş yerler</option><option value="plaka">Plakaya göre (A-Z)</option><option value="giris">Girişe yakınlık</option></select></label>
+  </div>
+  <ul id="liste"></ul>
+</section>
 <section id="v-driver" class="panel">
   <h2>Anlık durum</h2>
   <p class="hint" style="margin:0">Gerçekte bu ekran sürücünün telefonunda açılır. Harita her saniye güncellenir. Giriş için plakanızı kapıdaki görevliye veya kiosk'a bildirin; size otomatik yer atanır.</p>
@@ -115,12 +147,15 @@ li.w{color:var(--busy)}
 </section>
 </div>
 
+<script src="veri.js"></script>
 <script>
 const TIMEOUT=60; // saniye (demo)
 const RX=/^(0[1-9]|[1-7][0-9]|8[01])[A-Z]{1,3}\d{2,4}$/;
-const spots=[];
-for(let i=1;i<=20;i++)spots.push({code:'A-'+String(i).padStart(2,'0'),st:'free',plate:'',until:0});
-['34KL4821','06AB123','35DE7710','16TR905','41FG332','07YU2204','01MN556','34ZZ1907'].forEach((p,k)=>{const s=spots[[1,3,4,8,11,13,16,18][k]];s.st='busy';s.plate=p});
+let spots=apYukle();
+let son=JSON.stringify(spots);
+const yarim=()=>Math.ceil(spots.length/2)||1;
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TUR={Engelli:'♿',Elektrikli:'⚡',VIP:'★'};
 const logs=[];let mySpot=null;let view='driver';
 const $=id=>document.getElementById(id);
 const fmt=p=>{const m=p.match(/^(\d{2})([A-Z]+)(\d+)$/);return m?m.join(' ').replace(/^(\d+) /,'$1 ').replace(/(\D) (\d)/,'$1 $2'):p};
@@ -132,7 +167,7 @@ function say(t,c){const m=$('msg');m.textContent=t;m.className='msg '+c}
 function banner(){
   const el=$('mineBanner');const s=spots.find(x=>x.code===mySpot);
   if(!s||s.st==='free'){mySpot=null;el.classList.add('hidden');return}
-  const i=spots.indexOf(s),sira=i<10?'üst':'alt',n=(i%10)+1;
+  const i=spots.indexOf(s),sira=i<yarim()?'üst':'alt',n=(i%yarim())+1;
   el.classList.remove('hidden');
   el.innerHTML='<b>Yeriniz: '+s.code+'</b> · girişten sonra '+sira+' sırada, '+n+'. yer'+(s.st==='wait'?' · <span>'+Math.max(0,Math.ceil((s.until-Date.now())/1000))+' sn içinde park edin</span>':' · ✓ park edildi');
 }
@@ -140,14 +175,14 @@ function render(){
   banner();
   const free=spots.filter(s=>s.st==='free').length;
   $('cnt').textContent=free;$('cntlbl').textContent='boş yer / '+spots.length;
-  [['rowA',0],['rowB',10]].forEach(([id,off])=>{
-    const r=$(id);r.innerHTML='';
-    spots.slice(off,off+10).forEach((s,i)=>{
+  [['rowA',0,yarim()],['rowB',yarim(),spots.length]].forEach(([id,off,end])=>{
+    const r=$(id);r.innerHTML='';r.style.setProperty('--n',yarim());
+    spots.slice(off,end).forEach((s,i)=>{
       const b=document.createElement('button');
       b.className='spot '+s.st+(s.code===mySpot&&s.st!=='free'?' mine':'');b.type='button';
       const left=Math.max(0,Math.ceil((s.until-Date.now())/1000));
       const sub=s.st==='free'?'boş':s.st==='wait'?s.plate+' · '+left+' sn':s.plate;
-      b.innerHTML='<span class="ic">'+({free:'✓',wait:'⏳',busy:'✕'})[s.st]+'</span><span>'+s.code+'</span><small>'+sub+'</small>';
+      b.innerHTML='<span class="ic">'+({free:'✓',wait:'⏳',busy:'✕'})[s.st]+'</span><span>'+s.code+(TUR[s.type]?' '+TUR[s.type]:'')+'</span><small>'+sub+'</small>';
       b.setAttribute('aria-label',s.code+' '+sub);
       b.onclick=()=>{if(view==='admin')toggle(s)};
       r.appendChild(b);
@@ -169,9 +204,9 @@ function enter(){
   const p=norm($('plate').value);
   if(!RX.test(p))return say('Geçersiz plaka. Biçim: 34 ABC 123','err'),log('Geçersiz plaka denendi: '+($('plate').value||'boş'),true),render();
   if(spots.some(s=>s.plate===p&&s.st!=='free'))return say(pretty(p)+' zaten içeride. İkinci giriş reddedildi.','err'),log(pretty(p)+' için çift giriş denemesi.',true),render();
-  const s=spots.find(x=>x.st==='free');
+  const s=spots.find(x=>x.st==='free'&&(!x.type||x.type==='Normal'));
   if(!s)return say('Otopark dolu. Giriş reddedildi.','err'),log('Kapasite dolu, giriş reddedildi: '+pretty(p),true),render();
-  s.st='wait';s.plate=p;s.until=Date.now()+TIMEOUT*1000;mySpot=s.code;
+  s.st='wait';s.plate=p;s.until=Date.now()+TIMEOUT*1000;mySpot=s.code;s.since=Date.now();
   say('Size '+s.code+' ayrıldı. '+TIMEOUT+' saniye içinde park edin.','ok');log(pretty(p)+' girdi, '+s.code+' atandı.');render();
 }
 function exit(){
@@ -198,8 +233,66 @@ setInterval(()=>{
   spots.forEach(s=>{if(s.st==='wait'&&Date.now()>=s.until){log(s.code+' süresi doldu, yer boşa çıktı ('+pretty(s.plate)+').',true);s.st='free';s.plate='';s.until=0;ch=true}});
   render();
 },1000);
-log('Sistem başlatıldı, 8 araç içeride.');render();
+// ---- ARAMA ÖZELLİĞİ ----
+var aramaMetni='';
+const sade=t=>(t||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+function eslesir(s){const k=sade(aramaMetni);if(!k)return true;return sade(s.code).includes(k)||sade(s.plate).includes(k)}
+function aramaCiz(){
+  const k=sade(aramaMetni),btns=document.querySelectorAll('#lot .spot'),bulunan=[];
+  spots.forEach((s,i)=>{const e=!!k&&eslesir(s);if(e)bulunan.push(s);if(btns[i]){btns[i].classList.toggle('found',e);btns[i].classList.toggle('dim',!!k&&!e)}});
+  $('sres').textContent=!k?'':bulunan.length?bulunan.length+' sonuç: '+bulunan.slice(0,4).map(s=>s.code+(s.plate?' ('+pretty(s.plate)+')':'')).join(', ')+(bulunan.length>4?' …':''):'Sonuç bulunamadı.';
+}
+const _rA=render;render=function(){_rA();aramaCiz()};
+$('aramaKutu').addEventListener('input',e=>{aramaMetni=e.target.value;render()});
+$('aramaTemizle').onclick=()=>{aramaMetni='';$('aramaKutu').value='';render();$('aramaKutu').focus()};
+// ---- FİLTRELEME VE SIRALAMA ----
+var filtre='hepsi',siralama='kod';
+const CH=[['hepsi','Tümü'],['free','Boş'],['wait','Ayrıldı'],['busy','Dolu']];
+const DURUMAD={free:'Boş',wait:'Ayrıldı',busy:'Dolu'};
+$('chips').innerHTML=CH.map(c=>'<button type="button" class="chip" data-f="'+c[0]+'"></button>').join('');
+function listeCiz(){
+  const adet={hepsi:spots.length,free:0,wait:0,busy:0};spots.forEach(s=>adet[s.st]++);
+  $('chips').querySelectorAll('.chip').forEach(b=>{const k=b.dataset.f;b.textContent=CH.find(c=>c[0]===k)[1]+' ('+adet[k]+')';b.setAttribute('aria-pressed',String(filtre===k))});
+  const l=spots.map((s,i)=>({s,i})).filter(o=>filtre==='hepsi'||o.s.st===filtre).filter(o=>typeof eslesir==='function'?eslesir(o.s):true);
+  const rank={free:0,wait:1,busy:2};
+  if(siralama==='durum')l.sort((a,b)=>rank[a.s.st]-rank[b.s.st]||a.i-b.i);
+  else if(siralama==='plaka')l.sort((a,b)=>(a.s.plate?0:1)-(b.s.plate?0:1)||(a.s.plate||'').localeCompare(b.s.plate||'')||a.i-b.i);
+  else if(siralama==='giris')l.sort((a,b)=>(a.i%yarim())-(b.i%yarim())||a.i-b.i);
+  const renk={free:'free',wait:'wait',busy:'busy'};
+  $('liste').innerHTML=l.map(o=>{const s=o.s;return '<li><span><i class="dot" style="background:var(--'+renk[s.st]+')"></i><b>'+s.code+'</b> · '+DURUMAD[s.st]+(s.plate?' · '+pretty(s.plate):'')+'</span><span class="t">'+(o.i<yarim()?'üst':'alt')+' sıra, '+(o.i%yarim()+1)+'. yer</span></li>'}).join('')||'<li><span class="t">Bu filtreyle eşleşen yer yok.</span></li>';
+}
+$('chips').addEventListener('click',e=>{const k=e.target.dataset.f;if(k){filtre=k;listeCiz()}});
+$('siralaSec').onchange=e=>{siralama=e.target.value;listeCiz()};
+const _rF=render;render=function(){_rF();listeCiz()};
+// ---- YER DETAY KARTI (tıklama etkileşimi) ----
+var secili=null;
+function maske(p){const m=(p||'').match(/^(\d{2})([A-Z]+)(\d+)$/);return m?m[1]+' '+'•'.repeat(m[2].length)+' '+m[3]:(p||'')}
+function detayCiz(){
+  const el=$('detay'),s=spots.find(x=>x.code===secili);
+  document.querySelectorAll('#lot .spot').forEach((b,j)=>b.classList.toggle('sel',!!s&&spots[j].code===secili));
+  if(!s){el.classList.add('hidden');return}
+  const DUR={free:'Boş',wait:'Ayrıldı, araç bekleniyor',busy:'Dolu'},i=spots.indexOf(s);
+  const satir=(a,b)=>'<dt>'+a+'</dt><dd>'+b+'</dd>';
+  let h=satir('Konum',(i<yarim()?'Üst':'Alt')+' sıra, girişten '+(i%yarim()+1)+'. yer')+satir('Tür / Bölge',esc(s.type||'Normal')+' · '+esc(s.zone||'-'))+satir('Saatlik ücret',esc(s.fee==null?0:s.fee)+' ₺')+(s.note?satir('Not',esc(s.note)):'');
+  if(s.st!=='free')h+=satir('Plaka',view==='driver'?maske(s.plate):pretty(s.plate));
+  if(s.since&&s.st!=='free')h+=satir('Park süresi',Math.max(1,Math.round((Date.now()-s.since)/60000))+' dk');
+  if(s.st==='wait')h+=satir('Kalan süre',Math.max(0,Math.ceil((s.until-Date.now())/1000))+' sn');
+  el.classList.remove('hidden');
+  $('detayBaslik').textContent=s.code+' · '+DUR[s.st];
+  $('detayIc').innerHTML=h;
+  $('detayIpucu').textContent=s.st==='free'?'Bu yer boş. Girişte plakanızı bildirirseniz size bir yer atanır.':s.st==='wait'?'Bu yer bir araç için ayrıldı; süre dolarsa tekrar boşalır.':'Bu yer dolu. Sürücü ekranında plaka gizlenir.';
+}
+$('lot').addEventListener('click',e=>{
+  const b=e.target.closest('.spot');if(!b||view==='admin')return;
+  const i=[...document.querySelectorAll('#lot .spot')].indexOf(b);if(i<0)return;
+  secili=secili===spots[i].code?null:spots[i].code;render();
+});
+$('detayKapat').onclick=()=>{secili=null;render()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&secili){secili=null;render()}});
+const _rD=render;render=function(){_rD();detayCiz()};
+window.addEventListener('storage',e=>{if(e.key===AP_KEY){try{spots=JSON.parse(e.newValue)||[]}catch(x){spots=[]}son=JSON.stringify(spots);render()}});
+const _rS=render;render=function(){const j=JSON.stringify(spots);if(j!==son){apKaydet(spots);son=j}_rS()};
+log('Sistem başlatıldı, '+spots.filter(s=>s.st==='busy').length+' araç içeride.');render();
 </script>
 </body>
 </html>
-
