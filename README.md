@@ -123,6 +123,15 @@ Okunan plaka, kullanıcıya teyit ettirilir ve regex ile doğrulanır. Böylece 
 - **Park yeri detay kartı** (`feature/yer-detay`): Haritada bir yere tıklayınca konum, park süresi ve kalan süre gösterilir.
 - **Plaka gizliliği** (`feature/yer-detay`): Sürücü ekranında plaka kısmen maskelenir (örnek: 34 •• 4821).
 - **Geliştirme yöntemi:** Her özellik ayrı bir branch üzerinde geliştirilmiş ve ilgili issue ile takip edilmiştir.
+## Yönetim Paneli (Admin Panel)
+
+- **Dashboard:** Toplam kayıt, boş, ayrılmış, dolu yer sayısı ve doluluk oranı kartlarla gösterilir. Son eklenen 5 kayıt listelenir.
+- **Ekleme (Create):** 7 alanlı form (yer kodu, bölge, tür, durum, plaka, saatlik ücret, not). Zorunlu alanlar ve plaka biçimi kontrol edilir.
+- **Listeleme (Read):** Kayıtlar benzersiz ID ile tabloda gösterilir, tabloda arama yapılabilir.
+- **Güncelleme (Update):** Düzenle butonu bilgileri forma aktarır, değişiklikler ana siteye yansır.
+- **Silme (Delete):** Silmeden önce onay penceresi açılır, kayıt ana siteden de kaldırılır.
+- **Kalıcılık:** Veriler tarayıcının localStorage alanında saklanır, sayfa yenilense de kaybolmaz.
+- **Dosyalar:** `admin.html` (panel), `veri.js` (ortak veri katmanı), `index.html` (ana site).
 
 ## Proje Hakkında
 
