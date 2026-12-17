@@ -1407,6 +1407,640 @@ Küçük bir şablon, format belirtilmediyse kullanabilirsin:
 
 Ödev yönergesinde ai_log_md için özel bir format yazıyorsa buraya yapıştır, ona göre düzenleyeyim.
 
+18 Aralık Ödevim
+
+ben- devam edebiliriz
+
+Yönetim paneli hazır, yukarıdaki üç dosyada. Kodun sözdizimini ve veri.js mantığını bilgisayarımda kontrol ettim ama tarayıcıda deneyemedim, o yüzden push etmeden önce kendi bilgisayarında bir kez dene.
+
+Dosyalar
+admin.html: Yönetim paneli.
+index.html: Ana site. Önceki sürümdeki arama, filtreleme/sıralama ve detay kartı duruyor. Fark şu: park yerlerini artık sabit koddan değil, panelle ortak olan veriden okuyor.
+veri.js: İki sayfanın ortak kullandığı veri dosyası (localStorage okuma/yazma ve örnek veri).
+
+Üçü de aynı klasörde, yani projenin ana klasöründe olmalı.
+
+Ödev maddeleri nerede
+İstenen	Panelde
+Sol dikey menü	Dashboard, Kayıtlar, Yeni kayıt
+İstatistik kartları	Toplam kayıt, boş, ayrılmış, dolu, doluluk oranı, ortalama ücret (hepsi dinamik)
+Son eklenenler	Dashboard'da son 5 kayıt
+Ana siteye dönüş	Menüdeki "Ana siteye dön" butonu
+Create	Form 7 alanlı: yer kodu, bölge, tür, durum, plaka, ücret, not
+Zorunlu alan kontrolü	Boş alan, aynı yer kodu ve geçersiz plaka uyarı verir
+Read	Tablo, her kaydın benzersiz #ID'si ve arama kutusu
+Update	Düzenle butonu bilgileri forma aktarır, "Güncelle" ile kaydedilir
+Delete	Sil butonu onay penceresi açar
+Kalıcılık	localStorage, sayfa yenilenince veri kalır
+Siteye yansıma	Siteyi açık bırakıp panelde değişiklik yapınca site kendiliğinden güncellenir
+
+Panelde bir kaydı "Dolu" yapıp plaka girince sitede o yer kırmızı olur, türü "Engelli" yapınca haritada ♿ simgesi çıkar. Bir kaydı silince siteden de kalkar.
+
+Denemek için (önemli)
+
+index.html'e çift tıklayıp açma, Go Live ile aç. İki sayfanın aynı veriyi paylaşması için ikisinin de aynı adresten (127.0.0.1:5500) açılması gerekiyor. Sitede "⚙ Yönetim paneli" butonuyla panele geçebilirsin. Şunları dene:
+
+Yeni kayıt ekle (A-21), listede görünsün.
+Düzenle ile durumunu "Dolu" yap, plaka gir, ana sitede kırmızı olduğunu gör.
+Sil, onay penceresine "Evet" de, sitede kaybolduğunu gör.
+Sayfayı yenile, veriler duruyor mu bak.
+GitHub'a gönderme
+
+Aynı düzenle yeni bir branch aç:
+
+git checkout main
+git pull origin main
+git checkout -b feature/admin-panel
+
+Sonra VS Code'da:
+
+index.html içeriğini yeni index.html ile değiştir (Ctrl + A, yapıştır, kodun içindeyken Ctrl + S).
+Soldaki dosya listesinde boş alana sağ tıkla, New File de, admin.html adını yaz ve içeriği yapıştır.
+Aynı şekilde veri.js dosyasını oluştur.
+
+Terminale:
+
+git add index.html admin.html veri.js
+git commit -m "Yönetim paneli (CRUD) eklendi"
+git push -u origin feature/admin-panel
+
+Önce GitHub'da bir issue açmak istersen başlık olarak "Yönetim paneli (Admin Panel) ve CRUD işlemleri ekle", etiket olarak enhancement kullanabilirsin.
+
+Hocaya söylemen gereken bir sınır
+
+Veriler tarayıcının localStorage'ında duruyor, yani her bilgisayarda ayrı. Admin değişikliği sadece aynı tarayıcıda siteye yansır, başka bir cihazdaki ziyaretçi değişikliği görmez. Gerçek ortak veri için C# tarafındaki SQLite veritabanına bağlamak gerekir. Ödev "localStorage veya veri tabanı" dediği için bu kabul edilebilir, ama sunumda bunu kendin söylersen olgun durur.
+
+Bir sorun çıkarsa ne gördüğünü yaz, düzeltelim. İstersen README'ye bu bölümün de madde madde açıklamasını yazarım.
+
+ben- nasıl nereye yazıcam
+
+index.html'in içini değiştir
+VS Code'da soldaki dosya listesinden index.html'e tıkla, kodun içine bir kere tıkla, Ctrl+A ile eski kodu seç. Not Defteri'nde açtığın index.html (yönetim paneli sürümü) içeriğini Ctrl+A, Ctrl+C ile kopyala, VS Code'a dönüp Ctrl+V ile yapıştır. Kodun içindeyken Ctrl+S ile kaydet.
+
+Adımlar yukarıdaki kartta. Karışabilecek yerleri ayrıca yazayım:
+
+Üç dosya da aynı klasörde olmalı. index.html, admin.html ve veri.js ana klasörde yan yana durmalı. wwwroot içine koyma, o C# projesinin klasörü.
+index.html zaten var, yenisi onun yerine geçecek. Eski içeriği silip yenisini yapıştırıyorsun. admin.html ve veri.js ise yeni oluşturulacak dosyalar.
+Üç dosyayı karıştırma. Sohbetteki kartlarda adları admin, index ve veri yazıyor. Not Defteri'nde açınca ilk satırlar farklı: admin.html <!DOCTYPE html> ile ve "AkıllıPark Yönetim Paneli" başlığıyla, veri.js ise // AkıllıPark ortak veri katmanı yorumuyla başlıyor.
+Dosya adı sonunda fazladan uzantı olmasın. admin.html.html veya veri.js.txt gibi bir ad olursa çalışmaz. Windows uzantıları gizliyorsa Görünüm → Göster → Dosya adı uzantıları'nı işaretle. VS Code'da dosya adına bakarsan zaten tam adı görürsün.
+Ctrl + S kodun içindeyken basılmalı. Terminaldeyken basarsan ekranda fwd-i-search çıkar, Esc ile çık.
+Live Server ile aç. Çift tıklayıp açarsan site ve panel veriyi paylaşamayabilir.
+
+Hangi adımda takılırsan ekran görüntüsünü at.
+
+ben- böyle bisiler oldu
+
+Bu bir hata değil, VS Code'un "kaydetme çakışması" ekranı. Başlıkta Resolve save conflict yazıyor. Sol taraf diskteki dosyayı, sağ taraf VS Code'da açık olan ve senin değiştirdiğin hâli gösteriyor. Dosya, sen düzenlerken başka bir şekilde değişmiş. Genelde dal değiştirirken (git checkout) açık dosya varsa böyle olur. VS Code, hangisini tutacağını soruyor.
+
+Ne yapacaksın
+
+Sol alttaki dal adına bak, feature/admin-panel yazmalı. Başka bir daldaysan dur ve bana yaz.
+Sağ üstteki bildirimde veya sekme çubuğunda Overwrite (Üzerine yaz) butonunu bul ve tıkla. Bu, senin yapıştırdığın yeni içeriği diske yazar.
+Buton görünmüyorsa şunu yap: bu karşılaştırma sekmesini kapat. Asıl index.html sekmesine geç, Ctrl + A ile hepsini seç, yönetim paneli sürümünün içeriğini Ctrl + V ile yapıştır ve kodun içindeyken Ctrl + S bas. Yine çakışma çıkarsa orada Overwrite'a bas.
+
+Doğru kaydedildiğini kontrol et
+index.html içinde Ctrl + F ile apYukle ara. Sonuç çıkıyorsa yeni sürüm yerinde. Çıkmıyorsa eski kod kalmış demektir, yapıştırmayı tekrarla.
+
+Sonra terminalde git status yaz, modified: index.html görürsen kayıt tamamdır ve commit adımına geçebilirsin. Çakışma ekranı tekrar çıkarsa ekran görüntüsünü at.
+
+ben- nerde
+
+Aradığın düğme sağ üstteki araç çubuğunda, Update yazısının altındaki ikon sırasında. En soldaki onay işareti (✓). Fareyi üstüne getirince "Use your changes and overwrite file contents" (değişikliklerini kullan ve dosyanın üzerine yaz) yazar. Bu, senin yapıştırdığın yeni kodu diske kaydeder.
+
+Yanındaki geri ok (↶) ise tam tersini yapar, senin değişikliğini siler. O düğmeye basma.
+
+Yapman gerekenler
+
+Onay işaretine (✓) tıkla. Çakışma sekmesi kapanıp normal index.html açılır.
+Kodun içinde Ctrl + F ile apYukle ara. Sonuç çıkıyorsa yönetim paneli sürümü kaydedilmiş.
+Sonuç çıkmazsa içerik eski kalmıştır. Ctrl + A ile hepsini seçip yeni index.html içeriğini (apYukle geçen sürüm) yapıştır ve kodun içindeyken Ctrl + S ile kaydet.
+Terminalde git status yaz. modified: index.html yazıyorsa kayıt tamam, commit adımına geçebilirsin.
+
+Ekran görüntüsünde sekmenin başlığında Resolve save conflict yazıyor, onay işaretine basınca bu yazı kaybolur. İkon görünmüyorsa pencereyi biraz genişlet, bazı ikonlar dar ekranda ... menüsünün içine girer. O zaman ... üç noktaya tıkla ve oradan seç.
+
+ben- terminal kapandı nerden açicam
+
+VS Code'da terminal kısayolunu kontrol ediyor.
+
+Üstteki menüden açabilirsin:
+
+VS Code'un en üstündeki menü çubuğunda Terminal yazısına tıkla. Görünmüyorsa soldaki ☰ (üç çizgi) simgesine bas, menü açılır.
+New Terminal (Yeni Terminal) seçeneğine tıkla.
+
+Altta terminal paneli açılır. Alternatif olarak sağ üstteki panel simgelerinden (alt kısmı koyu olan kutu simgesi) tıklayarak da alt paneli açabilirsin.
+
+Kısayol: Ctrl + ö Türkçe klavyede çoğu zaman çalışır. Çalışmazsa menüyü kullan.
+
+Kontrol etmen gerekenler
+
+Terminal satırında proje klasörünün yolu yazmalı (...\AkilliPark\projemm> gibi). Başka bir klasördeyse komutlar çalışmaz.
+Sol alttaki dal adı feature/admin-panel olmalı. Terminalde git branch yazarsan yıldızlı olan dalda olduğunu görürsün.
+
+Terminal açılınca önce git status yaz. modified: index.html ve (yeni dosya olarak) admin.html, veri.js görürsen dosyalar kayıtlı demektir. Sonra commit ve push adımlarına geçebiliriz, çıktıyı buraya yapıştırırsan birlikte bakarım.
+
+ben- az önce termnale yazdıklarımız itmiş sorun olur mu
+
+Kısa süreli terminal kaybının nedenini anlamaya çalışılıyor.
+
+Sorun olmaz. Terminalde görünen yazılar sadece ekran geçmişi, Git'in kaydettiği hiçbir şey terminalle birlikte gitmez. Branch'ler, commit'ler ve dosyaların hepsi bilgisayarındaki proje klasöründe duruyor.
+
+Kaybolabilecek tek şey Ctrl + S ile kaydedilmemiş dosya değişiklikleridir. Açık dosyaların sekmelerinde adın yanında beyaz nokta varsa o dosya kaydedilmemiştir, kodun içindeyken Ctrl + S ile kaydet.
+
+Nerede kaldığını öğrenmek için yeni bir terminal aç (Terminal → New Terminal) ve şunları yaz:
+
+git branch
+
+Yıldızlı satır feature/admin-panel olmalı. Değilse git checkout feature/admin-panel yaz.
+
+git status
+
+Çıktıya göre devam et:
+
+modified: index.html ve Untracked files: admin.html, veri.js yazıyorsa commit edilmemiş, şu komutlarla devam et:
+git add index.html admin.html veri.js
+git commit -m "Yönetim paneli (CRUD) eklendi"
+git push -u origin feature/admin-panel
+nothing to commit, working tree clean yazıyorsa commit yapılmış demektir. git push -u origin feature/admin-panel yazman yeterli, zaten gitmişse Everything up-to-date der.
+
+git status çıktısını buraya yapıştırırsan sıradaki adımı net söylerim.
+
+ben- bunlar oldu
+
+Doğru dalda olduğunu gösteriyor: yıldızlı satır feature/admin-panel. Listede beş özellik dalın ve main ile docs/ai-log da duruyor, hiçbiri kaybolmamış.
+
+Sağdaki listede birkaç tane powershell terminali açık, bu normal. İstersen çöp kutusu simgesiyle fazlalıkları kapatabilirsin, komutları şu an gördüğün terminalde yazabilirsin.
+
+Sıradaki adım
+
+Terminale şunu yaz:
+
+git status
+
+Çıktı şöyle olmalı:
+
+modified: index.html (kırmızı)
+Untracked files: altında admin.html ve veri.js
+
+Bunları görüyorsan dosyalar kayıtlı ve commit'e hazır demektir. Sırayla yaz:
+
+git add index.html admin.html veri.js
+git commit -m "Yönetim paneli (CRUD) eklendi"
+git push -u origin feature/admin-panel
+
+git status farklı bir çıktı verirse (örneğin admin.html veya veri.js listede yoksa, ya da nothing to commit yazıyorsa) çıktıyı buraya yapıştır. Dosyaların kaydedilmemiş veya yanlış klasörde olmasından kaynaklanıyor olabilir, birlikte bakarız.
+
+ben- bunlar oldu
+
+Checking what the push actually transferred.
+
+Push çalışmış gibi görünüyor ama içi boş, admin paneli GitHub'a gitmemiş. İki ipucu var:
+
+Üstte no changes added to commit yazıyor. Yani commit denemesi başarısız olmuş, dosyalar git add ile pakete eklenmeden commit komutu çalıştırılmış.
+Push çıktısında Total 0 (delta 0) yazıyor. Gönderilecek yeni bir şey yoktu. feature/admin-panel dalı GitHub'da oluşmuş ama içi main ile aynı.
+
+Bu bir hata değil, sadece adımlar eksik kalmış. Dosyaların bilgisayarında durması muhtemel.
+
+Sırayla yap
+
+Dosyaların durumuna bak:
+git status
+
+modified: index.html ve Untracked files: altında admin.html, veri.js görmelisin. Bunlar yoksa dosyalar kaydedilmemiş veya yanlış klasörde olabilir. Çıktıyı buraya yapıştır.
+
+Hepsi görünüyorsa pakete ekle:
+git add index.html admin.html veri.js
+Kontrol et:
+git status
+
+Dosyalar yeşil renkle Changes to be committed altında görünmeli.
+
+Commit et:
+git commit -m "Yönetim paneli (CRUD) eklendi"
+
+3 files changed gibi bir çıktı görmelisin.
+
+Gönder:
+git push
+
+Dal zaten bağlı olduğu için sadece git push yeterli. Bu sefer Writing objects satırları ve feature/admin-panel -> feature/admin-panel görürsün.
+
+Doğru olduğunu anlamak için: GitHub'da feature/admin-panel dalını seçince admin.html ve veri.js dosyalarını listede görmelisin.
+
+Bir adımda farklı bir çıktı alırsan ekran görüntüsünü at.
+
+ben- şöyle oldu
+
+Sorun şu: git status çıktısında sadece modified: index.html görünüyor. admin.html ve veri.js listede yok. Yeni oluşturulan dosyalar normalde "Untracked files" altında görünür, görünmüyorsa bu iki dosya proje klasöründe henüz yok (oluşturulmamış, kaydedilmemiş veya başka bir klasörde).
+
+1. Dosyaları kontrol et
+VS Code'da sol taraftaki dosya listesine (Explorer) bak. projemm klasörünün altında index.html, README.md, Program.cs gibi dosyaların yanında admin.html ve veri.js de görünmeli. Görünmüyorsa oluşturman gerekiyor.
+
+2. admin.html dosyasını oluştur
+
+Explorer'ın üstünde projemm yazan satırın sağındaki yeni dosya simgesine (kâğıt ve artı) tıkla.
+Adı olarak admin.html yaz, Enter'a bas.
+Sohbetteki admin.html dosyasını indirip Not Defteri ile aç. İlk satırı <!DOCTYPE html> olmalı ve altında AkıllıPark Yönetim Paneli başlığı geçmeli. Ctrl + A, Ctrl + C ile kopyala.
+VS Code'da açılan boş admin.html dosyasına yapıştır ve kodun içindeyken Ctrl + S ile kaydet.
+
+3. veri.js dosyasını oluştur
+Aynı şekilde yeni dosya aç, adı veri.js olsun. veri.js içeriği şu yorum satırıyla başlamalı: // AkıllıPark ortak veri katmanı.... Yapıştırıp Ctrl + S ile kaydet.
+
+4. Kontrol et
+Terminalde git status yaz. Şunları görmelisin:
+
+modified: index.html
+Untracked files: altında admin.html ve veri.js
+
+5. Commit ve push
+
+git add index.html admin.html veri.js
+git commit -m "Yönetim paneli (CRUD) eklendi"
+git push
+
+Ek kontrol: index.html içinde Ctrl + F ile apYukle ara. Sonuç çıkıyorsa güncel index.html yerinde. Dosya adlarının admin.html.txt gibi bir uzantı almadığına dikkat et, adın yanında tam adı VS Code'da görürsün.
+
+Dosyaları oluşturduktan sonra git status çıktısını yapıştırırsan commit adımına birlikte bakarız.
+
+Checking the project folder for the missing files.
+
+Dosya listesine baktım: projemm klasöründe admin.html ve veri.js yok. Sadece index.html (yanındaki M harfi değiştirildiği anlamına geliyor) görünüyor. Bu yüzden git status sadece index.html'i gösterdi. İki dosyayı oluşturman gerekiyor.
+
+1. admin.html dosyasını oluştur
+
+Soldaki listede projemm yazısına sağ tıkla (klasör adının üstüne).
+New File... seçeneğine tıkla.
+Açılan kutuya admin.html yaz ve Enter'a bas.
+Sohbetteki admin.html dosyasını indirip Not Defteri ile aç, Ctrl + A, Ctrl + C ile kopyala.
+VS Code'da açılan boş dosyaya Ctrl + V ile yapıştır, kodun içindeyken Ctrl + S ile kaydet.
+
+2. veri.js dosyasını oluştur
+Aynı şekilde projemm'e sağ tıkla, New File... de, adı veri.js olsun. Sohbetteki veri.js içeriğini yapıştırıp Ctrl + S ile kaydet.
+
+3. Doğru oldu mu kontrol et
+Soldaki listede admin.html ve veri.js görünmeli. Yanlarında yeşil U harfi çıkar (untracked, yeni dosya demek). Dosya adlarını admin.html ve veri.js olarak aynen yazdığından emin ol, sonuna .txt gibi bir uzantı eklenmesin.
+
+4. Commit ve push
+Terminalde sırayla:
+
+git add index.html admin.html veri.js
+git commit -m "Yönetim paneli (CRUD) eklendi"
+git push
+
+Push çıktısında Writing objects satırlarını ve feature/admin-panel -> feature/admin-panel görürsen dosyalar GitHub'a gitmiştir. Sağ tıkla menüsü farklı çıkarsa ekran görüntüsünü at.
+
+Bu sefer başarılı. Terminalde create mode 100644 admin.html ve create mode 100644 veri.js satırları, iki dosyanın commit'e girdiğini gösteriyor. Push çıktısındaki 57484ae..d1218ad feature/admin-panel -> feature/admin-panel satırı da dalın güncellendiğini söylüyor.
+
+GitHub'da kontrol et
+
+Repository sayfasında dal menüsünden feature/admin-panel'i seç.
+Dosya listesinde admin.html, veri.js ve index.html görünmeli.
+
+Yerelde dene (göndermeden önce yapmadıysan)
+index.html'e Go Live ile aç. Sayfada "⚙ Yönetim paneli" butonuna tıkla. Şunları dene:
+
+Yeni kayıt ekle (örneğin A-21), Kayıtlar tablosunda görünsün.
+Düzenle ile bir kaydı "Dolu" yap, plaka gir. Ana sitede o yer kırmızı olmalı.
+Sil'e bas, onay penceresine "Evet" de. Sitede de kaybolmalı.
+Sayfayı yenile, veriler durmalı.
+
+İsteğe bağlı: ödevi tamamlayan küçük işler
+
+GitHub'da bir issue aç: "Yönetim paneli (Admin Panel) ve CRUD işlemleri ekle", etiket enhancement.
+README'ye madde madde bir bölüm ekle (istersen metnini yazarım).
+Hepsini main'e birleştirmek istersen Pull requests → New pull request ile feature/admin-panel'i main'e al. Önceki branch'ler aynı dosyayı değiştirdiği için çakışma çıkarsa söyle, birlikte çözeriz.
+
+Panelde bir şey beklediğin gibi çalışmazsa ne gördüğünü yaz, düzeltelim.
+
+ben- repository nerde
+
+Repository'nin iki yerde var.
+
+1. GitHub'da (internette)
+Tarayıcıda şu adresi aç:
+
+https://github.com/htcyagmur06/projemm
+
+Terminalde push çıktısında da bu adres yazıyor (To https://github.com/htcyagmur06/projemm.git). Adres çubuğundan açabilir veya github.com'a girip sol üstteki profil menüsünden Your repositories → projemm'e tıklayabilirsin.
+
+Admin panelin dosyalarını görmek için:
+
+Sayfada sol üstteki main yazan dal menüsüne tıkla.
+Listeden feature/admin-panel'i seç.
+Dosya listesinde admin.html, veri.js ve index.html görünür.
+
+2. Bilgisayarında (VS Code'da açtığın klasör)
+
+C:\Users\LENOVO\OneDrive\Masaüstü\AkilliPark\projemm
+
+Terminalin başında da bu yol yazıyor. VS Code'da sol taraftaki projemm klasörü, bilgisayardaki bu klasördür. Masaüstünde AkilliPark klasörünün içinde bulabilirsin.
+
+Fark şu: bilgisayardaki klasör senin çalışma alanın, GitHub'daki ise git push ile gönderdiklerinin durduğu yer. Hocana veya başkalarına göstereceğin adres GitHub olandır.
+
+ben-tamam devam edelim
+
+Sıradaki adımları planlıyor.
+
+Sırayla ilerleyelim. Önce panelin çalıştığından emin olalım, sonra issue, README ve birleştirme.
+
+1. Yerelde dene (en önemlisi)
+
+index.html'e sağ tıkla → Open with Live Server (veya sağ alttaki Go Live). Açılan sayfada ⚙ Yönetim paneli butonuna tıkla ve şunları yap:
+
+Yeni kayıt → yer kodu A-21, tür Engelli, durum Boş, kaydet. Tabloda görünmeli.
+Düzenle → bir kaydı Dolu yap, plaka 34 ABC 123 gir. Ana sitede o yer kırmızı olmalı.
+Sil → onay penceresinde Evet de, ana sitede kaybolmalı.
+Tabloda arama kutusuna 34KL yaz, filtreleme çalışmalı.
+Sayfayı yenile, veriler durmalı.
+
+Bir şey çalışmazsa ne gördüğünü yaz, düzelteyim.
+
+2. Issue aç
+
+GitHub'da Issues → New issue:
+
+Başlık: Yönetim paneli (Admin Panel) ve CRUD işlemleri ekle
+Açıklama: Park yeri kayıtlarının eklenebildiği, listelenebildiği, güncellenebildiği ve silinebildiği bir yönetim paneli eklenecek. Dashboard'da istatistik kartları ve son eklenen kayıtlar bulunacak. Veriler localStorage'da saklanacak ve ana siteye yansıyacak. Dal: feature/admin-panel
+Etiket: enhancement
+3. README'ye ekle
+
+README'nin sonuna yapıştır:
+
+markdown
+## Yönetim Paneli (Admin Panel)
+
+- **Dashboard:** Toplam kayıt, boş, ayrılmış, dolu yer sayısı ve doluluk oranı kartlarla gösterilir. Son eklenen 5 kayıt listelenir.
+- **Ekleme (Create):** 7 alanlı form (yer kodu, bölge, tür, durum, plaka, saatlik ücret, not). Zorunlu alanlar ve plaka biçimi kontrol edilir.
+- **Listeleme (Read):** Kayıtlar benzersiz ID ile tabloda gösterilir, tabloda arama yapılabilir.
+- **Güncelleme (Update):** Düzenle butonu bilgileri forma aktarır, değişiklikler ana siteye yansır.
+- **Silme (Delete):** Silmeden önce onay penceresi açılır, kayıt ana siteden de kaldırılır.
+- **Kalıcılık:** Veriler tarayıcının localStorage alanında saklanır, sayfa yenilense de kaybolmaz.
+- **Dosyalar:** `admin.html` (panel), `veri.js` (ortak veri katmanı), `index.html` (ana site).
+
+Sonra VS Code'da feature/admin-panel dalındayken README.md'ye yapıştır, kaydet ve terminalde:
+
+git add README.md
+git commit -m "README'ye yönetim paneli eklendi"
+git push
+4. İsteğe bağlı: main'e birleştir ve canlı yayınla
+
+Panel main'de olursa GitHub Pages'te de çalışır. GitHub'da Pull requests → New pull request'ten feature/admin-panel dalını main'e al. Açıklama kutusuna Closes #numara yazarsan issue otomatik kapanır. Daha önceki dallar aynı index.html dosyasını değiştirdiği için çakışma çıkabilir. Çıkarsa ekran görüntüsünü at, birlikte çözeriz.
+
+Hangisinden başlamak istersin? İlk adımı yapıp sonucu yazarsan oradan devam ederiz.
+
+ben- git hup da mı yapıyoruz bunu
+
+Hepsi GitHub'da değil, adımlar üç yere dağılıyor:
+
+Adım	Nerede yapılır
+1. Paneli dene	VS Code + tarayıcı (Go Live). GitHub'ın bununla işi yok.
+2. Issue aç	GitHub sitesinde (Issues sekmesi)
+3. README'ye ekle	VS Code'da düzenleyip terminalden push edersin. İstersen GitHub'da kalem simgesiyle de yapabilirsin.
+4. Pull request ve birleştirme	GitHub sitesinde (Pull requests sekmesi)
+
+Kısaca: kod ve dosya işleri VS Code'da, issue ile pull request GitHub sitesinde.
+
+Hangisini kolay bulursan o yolla: README'yi GitHub'da düzenlersen sonra VS Code'da git pull yapman gerekir, yoksa daha önce gördüğün "rejected" hatası çıkar. Bu yüzden README'yi VS Code'da yapmanı öneririm, zaten feature/admin-panel dalındasın.
+
+Sıra önerim:
+
+Önce 1. adım: Live Server ile paneli dene, çalıştığını gör.
+Sonra GitHub'da issue aç (2. adım).
+Sonra README'yi VS Code'dan ekle ve push et.
+En sonda isteğe bağlı olarak pull request.
+
+İlk adımdan başla, panelde ne gördüğünü yaz.
+
+ben- etiket nerden ekleniyordu
+
+Etiketler, issue sayfasının sağ tarafındaki kenar çubuğunda.
+
+Yeni issue açarken
+
+GitHub'da repository'nde Issues sekmesine, sonra yeşil New issue butonuna tıkla.
+Başlığı ve açıklamayı yaz.
+Sağ tarafta Assignees, Labels, Projects gibi başlıklar var. Labels yazısına (veya yanındaki dişli simgesine) tıkla.
+Açılan listeden enhancement etiketini seç, listenin dışına bir kere tıkla, liste kapanır.
+Sayfanın altındaki yeşil Create (Submit new issue) butonuna bas.
+
+Zaten açtığın bir issue'ya etiket eklemek için
+Issue'ya tıkla, sağdaki kenar çubuğunda yine Labels kısmına tıkla, etiketi seç.
+
+Dar ekranda bulamazsan: Telefonda veya pencere küçükken kenar çubuğu başlığın altına, açıklama kutusunun altına iner. Sayfayı aşağı kaydır, Labels orada olur.
+
+Listede enhancement yoksa repository'nde etiket oluşturulmamış demektir. Bu durumda Issues sayfasında Labels butonuna tıklayıp New label ile enhancement adında bir tane oluşturabilirsin. Normalde GitHub bu hazır etiketleri kendisi ekler.
+
+ben- devam edelim
+
+Sonraki adımları planlamak.
+
+Sıradaki adım README. Issue'yu açtıysan bunu yap, açmadıysan önce issue'yu aç (başlık ve açıklama yukarıda).
+
+1. README'ye bölümü ekle
+feature/admin-panel dalında olduğunu sol alttan kontrol et. VS Code'da soldaki listeden README.md dosyasını aç, en alta git ve şunu yapıştır:
+
+markdown
+## Yönetim Paneli (Admin Panel)
+
+- **Dashboard:** Toplam kayıt, boş, ayrılmış, dolu yer sayısı ve doluluk oranı kartlarla gösterilir. Son eklenen 5 kayıt listelenir.
+- **Ekleme (Create):** 7 alanlı form (yer kodu, bölge, tür, durum, plaka, saatlik ücret, not). Zorunlu alanlar ve plaka biçimi kontrol edilir.
+- **Listeleme (Read):** Kayıtlar benzersiz ID ile tabloda gösterilir, tabloda arama yapılabilir.
+- **Güncelleme (Update):** Düzenle butonu bilgileri forma aktarır, değişiklikler ana siteye yansır.
+- **Silme (Delete):** Silmeden önce onay penceresi açılır, kayıt ana siteden de kaldırılır.
+- **Kalıcılık:** Veriler tarayıcının localStorage alanında saklanır, sayfa yenilense de kaybolmaz.
+- **Dosyalar:** `admin.html` (panel), `veri.js` (ortak veri katmanı), `index.html` (ana site).
+
+Kodun içindeyken Ctrl + S ile kaydet.
+
+2. Commit ve push
+Terminalde sırayla:
+
+git add README.md
+git commit -m "README'ye yönetim paneli eklendi"
+git push
+
+3. Pull request ile birleştirme (isteğe bağlı)
+Panelin main'de ve canlı sitede de olmasını istiyorsan:
+
+GitHub'da Pull requests → New pull request'e tıkla.
+base olarak main, compare olarak feature/admin-panel'i seç, Create pull request'e bas.
+Açıklama kutusuna Closes #numara yaz (admin issue'sunun numarası), tekrar Create pull request.
+Çakışma yoksa Merge pull request → Confirm merge de.
+
+"This branch has conflicts" yazarsa durup bana yaz. Önceki dallar aynı index.html dosyasını değiştirdiği için çıkabilir ve birlikte çözeriz.
+
+Ödev için pull request şart değil. Çalışan panelin feature/admin-panel dalında durması yeterli olabilir. Ödev metninde "main'e birleştirin" yazıyorsa bu adımı yap.
+
+Push'un sonucunu veya takıldığın yeri yazarsan devam ederiz.
+
+ben- nerde ekleme şeyi
+
+Bu ekran bir pull request sayfası, ama "ekleme" derken tam olarak neyi kastettiğini anlayamadım. En olası üç şey var:
+
+1. Birleştirme butonu (Merge)
+Ekran görüntüsünde görünmüyor, sayfanın yukarısında duruyor. Yukarı kaydır, commit listesinden sonra gelen kutuda yeşil Merge pull request yazan buton olmalı. Ona basınca Confirm merge'e de bas.
+
+2. Closes #numara yazma yeri (issue'yu bağlamak için)
+Sayfanın en üstünde pull request'in başlığı ve altında açıklaması var. Açıklamanın sağ üstündeki üç nokta (...) → Edit de, kutuya Closes #numara yaz ve Update comment'e bas. Numarayı Issues sayfasında issue başlığının yanındaki # ile görürsün.
+
+3. Yorum ekleme
+Ekran görüntüsünde altta görünen Comment kutusu. Ödev için gerekli değil.
+
+Dikkat, bu PR beklediğimden farklı görünüyor. Gördüğün değişiklik sadece README.md'ye eklenmiş 9 satır ("Yeni Özellikler"). Yönetim paneli PR'ında admin.html, veri.js ve index.html de görünmeli. Sayfanın en üstüne çık, başlığın altındaki satırı oku: htcyagmur06 wants to merge X commits into main from feature/... gibi yazar. Oradaki iki dal adını bana yaz, hangi PR olduğunu anlayıp doğru butonu söyleyeyim. Yanlış bir PR'ı birleştirmek istemeyiz.
+
+ben- ya yukarda yazı verdin ya onu tam nereye eklicem
+
+Hangi metni nereye ekleyeceğini belirliyor.
+
+Hangi yazıyı kastettiğini tam anlayamadım, ekranında iki farklı yazıdan söz edilmiş olabilir. İkisinin de yerini yazıyorum.
+
+1. README'ye eklemek için verdiğim "Yönetim Paneli (Admin Panel)" bölümü
+Bu yazı VS Code'daki README.md dosyasına gider, GitHub'daki bu pull request sayfasına değil.
+
+VS Code'da sol altta feature/admin-panel yazdığına bak.
+Soldaki listeden README.md'ye tıkla.
+Dosyanın en altına in (Ctrl + End tuşu seni oraya götürür). Son satırdan sonra bir boş satır bırakıp yazıyı yapıştır.
+Kodun içindeyken Ctrl + S ile kaydet.
+Terminalde git add README.md, git commit -m "README'ye yönetim paneli eklendi" ve git push yaz.
+
+Ekran görüntündeki pull request'te README'de "Yeni Özellikler" bölümü görünüyor. Yönetim Paneli bölümü bunun altına eklenecek, onun yerine geçmeyecek.
+
+2. Closes #numara yazısı
+Bu yazı GitHub'daki pull request sayfasında, sayfanın en üstündeki açıklama kutusuna gider:
+
+Sayfanın en yukarısına çık, başlığın altındaki ilk yorum kutusunu bul (senin yazdığın açıklama).
+Kutunun sağ üstündeki üç nokta (...) simgesine tıkla ve Edit'i seç.
+Kutuya Closes #numara yaz. Numarayı Issues sekmesinde issue başlığının yanında #5 gibi görürsün.
+Update comment butonuna bas.
+
+Aşağıdaki Comment kutusu ise sohbet içindir, Closes #numara buraya yazılmaz, işe yaramaz.
+
+Hangi yazıyı soruyorsan onu söyle, ya da yazının ilk satırını yaz, oradan netleştirelim.
+
+ben- ya yukarda devam edelim demisim sen onun altına 1. deyip yaz dedin ya
+
+Anladım, "devam edelim" mesajımın altındaki "1. README'ye bölümü ekle" adımındaki yazıdan bahsediyorsun. O yazı VS Code'daki README.md dosyasına eklenecek, GitHub'daki sayfaya değil. Dosyadaki yeri de şurası:
+
+Tam yeri
+Ekran görüntündeki README'de "Yeni Özellikler" bölümünün hemen altında ## Proje Hakkında başlığı var. Yönetim Paneli bölümünü ikisinin arasına koy:
+
+(Yeni Özellikler bölümünün son maddesi: "Geliştirme yöntemi...")
+(boş satır)
+← YÖNETİM PANELİ YAZISI BURAYA
+(boş satır)
+## Proje Hakkında
+
+Adımlar
+
+VS Code'da sol altta feature/admin-panel yazdığından emin ol.
+Soldaki listeden README.md'yi aç.
+Ctrl + F ile Proje Hakkında ara. Bulunca Esc'e bas, imleç o satırda kalır.
+İmleci ## Proje Hakkında yazısının başına getir (Home tuşu), Enter'a bir kere bas, bir boş satır açılır. Yukarı ok ile o boş satıra çık.
+Yönetim Paneli yazısını yapıştır (## Yönetim Paneli (Admin Panel) ile başlayan bölüm). Yapıştırdıktan sonra yazı ile ## Proje Hakkında arasında da bir boş satır kalsın.
+Kodun içindeyken Ctrl + S ile kaydet.
+
+Sonra terminalde
+
+git add README.md
+git commit -m "README'ye yönetim paneli eklendi"
+git push
+
+GitHub'da README'ye bakınca "Yeni Özellikler", altında "Yönetim Paneli (Admin Panel)", en sonda "Proje Hakkında" sırasını görürsün. Başka bir yazıdan bahsediyorsan, o yazının ilk satırını buraya yaz.
+
+ben- buraya mı
+
+Hayır, buraya yazma. Bu kutu, pull request sayfasında bir kod satırına yorum bırakmak için açılmış (başlığında Add a comment on line R127 yazıyor). Buraya yazılan şey README'ye girmez, sadece o PR'a yorum olarak kalır.
+
+Yapman gereken
+
+Sağ alttaki Cancel butonuna bas. Kutu kapanır.
+GitHub'da başka bir şey yapma, tarayıcıyı bırak.
+
+Yönetim Paneli yazısını eklemek için VS Code'a geç
+
+VS Code'da sol altta feature/admin-panel yazdığına bak.
+Soldaki listeden README.md dosyasına tıkla.
+Ctrl + F ile Proje Hakkında ara, Esc'e bas.
+İmleci ## Proje Hakkında satırının başına getir (Home tuşu), Enter'a bas ve yukarı okla boş satıra çık.
+## Yönetim Paneli (Admin Panel) ile başlayan yazıyı yapıştır. Yazı ile ## Proje Hakkında arasında boş bir satır kalsın.
+Kodun içindeyken Ctrl + S ile kaydet.
+Terminalde sırayla git add README.md, git commit -m "README'ye yönetim paneli eklendi", git push yaz.
+
+Gördüğün sayfadaki değişiklik (Yeni Özellikler, +9 satır) senin önceki README güncellemen. Yönetim Paneli bölümü onun altına eklenecek.
+
+ben- tamam yaptım
+
+Güzel. Push'un gerçekten gittiğini şöyle kontrol edebilirsin:
+
+1. Terminalde
+git push çıktısında feature/admin-panel -> feature/admin-panel satırını görmen gerekir. Everything up-to-date yazıyorsa commit yapılmamış olabilir. O zaman git status yaz, modified: README.md görüyorsan git add README.md ve git commit -m "README'ye yönetim paneli eklendi" komutlarını çalıştırıp tekrar git push yap.
+
+2. GitHub'da
+feature/admin-panel dalını seçip README.md'yi aç. "Yeni Özellikler"in altında Yönetim Paneli (Admin Panel) bölümünü ve en sonda "Proje Hakkında"yı görmelisin.
+
+Ödev kontrol listesi
+
+admin.html, veri.js ve index.html feature/admin-panel dalında.
+README güncel.
+Yönetim panelini Go Live ile denedin mi? Ekleme, düzenleme, silme, arama ve sayfa yenileyince verinin kalması çalışmalı.
+Issue açtın mı (enhancement etiketli)?
+
+Son adım, isteğe bağlı: Panelin main dalında ve canlı sitede de olmasını istiyorsan GitHub'da Pull requests → New pull request ile feature/admin-panel'i main'e al. "This branch has conflicts" yazarsa ekran görüntüsünü at, birlikte çözeriz. Ödev metninde "main'e birleştirin" yazmıyorsa bu adım şart değil.
+
+Panelde denerken bir şey çalışmazsa ne gördüğünü yaz, düzeltelim.
+
+ben- var mı
+
+Commit ve push işlemi doğrulanıyor.
+
+Evet, hepsi gitmiş. Terminalde iki işaret var:
+
+[feature/admin-panel c2ec668] README'ye yönetim paneli eklendi ve 1 file changed, 9 insertions(+) satırları commit'in yapıldığını gösteriyor.
+d1218ad..c2ec668  feature/admin-panel -> feature/admin-panel satırı push'un GitHub'a ulaştığını gösteriyor.
+
+GitHub'da görmek için
+
+https://github.com/htcyagmur06/projemm adresini aç.
+Sol üstteki dal menüsünden feature/admin-panel'i seç.
+README.md'yi aç. En altta Yönetim Paneli (Admin Panel) bölümü görünmeli. Dosya listesinde admin.html, veri.js ve index.html de durmalı.
+
+Ödev kontrol listesi
+
+Yönetim paneli dosyaları feature/admin-panel dalında.
+README güncel.
+Paneli Go Live ile denediysen (ekleme, düzenleme, silme, arama, sayfa yenilenince verinin kalması) tamam.
+Issue'yu açıp enhancement etiketini eklediysen tamam. Açmadıysan GitHub'da Issues → New issue ile Yönetim paneli (Admin Panel) ve CRUD işlemleri ekle başlığıyla aç.
+
+İsteğe bağlı: Panelin main dalına ve canlı siteye girmesini istiyorsan GitHub'da Pull requests → New pull request ile feature/admin-panel'i main'e al. Ödev "main'e birleştirin" demiyorsa şart değil.
+
+Paneli denerken bir sorun görürsen ne olduğunu yaz, bakalım.
+
+ben- bitti mi şimdi
+
+Kod ve GitHub tarafı bitti. Admin panel dosyaları ve README feature/admin-panel dalında. Eksik olabilecek üç küçük şey kaldı.
+
+1. Paneli bir kez denedin mi?
+Kodu ben tarayıcıda çalıştırıp deneyemedim, yani çalıştığını gören tek kişi sen olacaksın. index.html'i Go Live ile aç, "⚙ Yönetim paneli"ne gir ve şunlara bak:
+
+Yeni kayıt ekleniyor mu ve tabloda çıkıyor mu?
+Düzenle bilgileri forma getiriyor mu, güncelleyince ana sitede değişiyor mu?
+Sil'e basınca onay penceresi açılıyor mu, kayıt siteden kalkıyor mu?
+Tabloda arama çalışıyor mu?
+Sayfayı yenileyince veriler duruyor mu?
+
+Bir şey çalışmazsa ne olduğunu yaz, düzeltirim. Sunumdan önce bunu görmek önemli.
+
+2. Issue açtın mı?
+Yönetim paneli için GitHub'da enhancement etiketli bir issue açmadıysan ekle. Açtıysan tamam.
+
+3. main'e birleştirme (ödev istiyorsa)
+Ödev metninde "main'e birleştirin" veya "yayınlayın" gibi bir şey yazıyorsa Pull requests → New pull request ile feature/admin-panel'i main'e al. Yazmıyorsa şart değil, panel kendi dalında durabilir.
+
+İlk madde sorunsuzsa ve issue açıldıysa ödev tamam. Bir de sunumda söylemen gereken nokta var: veriler tarayıcının localStorage'ında duruyor, yani değişiklikler sadece o bilgisayarın tarayıcısında görünür. Ödev "localStorage veya veri tabanı" dediği için bu kabul edilebilir, ama bunu kendin söylersen olgun durur.
+
+
+
+
+
 
 
 
