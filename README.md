@@ -5,7 +5,9 @@ Otoparka girmeden önce boş yerleri gösteren, girişte plakayı kaydedip sür�
 
 > **Durum:** Tıklanabilir HTML prototipi hazır (`index.html`). ASP.NET Core ve veritabanı sürümü geliştirme aşamasındadır.
 
-**Canlı prototip:** `htcyagmur06.githup.io/projemm/` (GitHub Pages'i açtıktan sonra kendi adresinle değiştir)
+**Canlı site:** https://htcyagmur06.github.io/projemm/
+
+**Yönetim paneli:** https://htcyagmur06.github.io/projemm/admin.html
 
 ---
 
