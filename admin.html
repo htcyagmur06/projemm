@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AkıllıPark Yönetim Paneli</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e8e3;--panel:#fbfaf7;--ink:#1f2326;--mute:#667;--line:#cfcdc6;--side:#23272b;--free:#2f9e63;--busy:#d6453d;--wait:#d9a21b;--btn:#1f2326;--btnink:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#15181b;--panel:#1f2327;--ink:#ecebe6;--mute:#9aa0a6;--line:#383d42;--side:#101315;--btn:#ecebe6;--btnink:#15181b}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;margin:0}
+h2{font-size:28px}h3{font-size:20px;margin-bottom:8px}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:var(--side);color:#ecebe6;padding:20px 14px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh}
+.side h1{font-size:28px}.side small{display:block;font:500 13px Barlow,sans-serif;color:#9aa0a6}
+.side nav{display:flex;flex-direction:column;gap:4px}
+.side nav button{background:none;border:0;color:inherit;text-align:left;padding:10px 12px;border-radius:6px;font:inherit;cursor:pointer}
+.side nav button.on{background:#ecebe6;color:#15181b}
+.back{margin-top:auto;text-align:center;text-decoration:none;background:#ecebe6!important;color:#15181b!important}
+main{padding:22px;max-width:1040px;width:100%}
+.btn{padding:9px 16px;border:0;border-radius:6px;background:var(--btn);color:var(--btnink);font:inherit;font-weight:500;cursor:pointer}
+.btn.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line)}.btn.red{background:var(--busy);color:#fff}.btn.sm{padding:5px 10px;font-size:14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--wait);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:10px;padding:14px}
+.card b{display:block;font:700 42px/1 "Barlow Condensed",Impact,sans-serif}.card span{color:var(--mute);font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.bar input{flex:1 1 220px}
+input,select,textarea{width:100%;padding:9px 10px;border:2px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mute);font-weight:500}
+.chip{display:inline-block;padding:1px 9px;border-radius:999px;color:#fff;font-size:13px}
+.chip.free{background:var(--free)}.chip.wait{background:var(--wait)}.chip.busy{background:var(--busy)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;font-weight:500;font-size:15px}.err{display:block;color:var(--busy);font-size:14px;min-height:18px}
+.full{grid-column:1/-1}
+ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}li:last-child{border:0}.m{color:var(--mute);font-size:14px}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:20px;max-width:380px}dialog::backdrop{background:rgba(0,0,0,.5)}
+#toast{position:fixed;right:16px;bottom:16px;background:var(--btn);color:var(--btnink);padding:10px 16px;border-radius:8px}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.side nav{flex-direction:row;flex-wrap:wrap}.back{margin:0}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <h1>AkıllıPark<small>Yönetim paneli</small></h1>
+    <nav id="menu" aria-label="Yönetim menüsü">
+      <button data-v="dash" class="on">📊 Dashboard</button>
+      <button data-v="list">📋 Kayıtlar <span id="mCnt"></span></button>
+      <button data-v="form">➕ Yeni kayıt</button>
+    </nav>
+    <a class="btn back" href="index.html">← Ana siteye dön</a>
+  </aside>
+  <main>
+    <section id="v-dash">
+      <h2>Dashboard</h2>
+      <div class="cards" id="cards"></div>
+      <div class="panel"><h3>Son eklenen kayıtlar</h3><ul id="son"></ul></div>
+    </section>
+
+    <section id="v-list" hidden>
+      <h2>Kayıtlar</h2>
+      <div class="bar">
+        <input id="ara" type="search" placeholder="Tabloda ara (kod, plaka, tür, durum...)" aria-label="Tabloda ara">
+        <button class="btn" id="yeniBtn">+ Yeni kayıt</button>
+        <button class="btn sec" id="sifirBtn">Örnek veriye dön</button>
+      </div>
+      <div class="panel tw"><table>
+        <thead><tr><th>ID</th><th>Yer kodu</th><th>Bölge</th><th>Tür</th><th>Durum</th><th>Plaka</th><th>Ücret</th><th>İşlem</th></tr></thead>
+        <tbody id="tbody"></tbody></table><p class="m" id="bos" hidden>Kayıt bulunamadı.</p></div>
+    </section>
+
+    <section id="v-form" hidden>
+      <h2 id="fBaslik">Yeni kayıt</h2>
+      <form id="form" class="panel" novalidate>
+        <div class="g">
+          <div><label for="fKod">Yer kodu *</label><input id="fKod" placeholder="A-21"><span class="err" id="e-code"></span></div>
+          <div><label for="fBolge">Bölge *</label><select id="fBolge"><option>A Blok</option><option>B Blok</option><option>Misafir</option></select><span class="err" id="e-zone"></span></div>
+          <div><label for="fTur">Tür *</label><select id="fTur"><option>Normal</option><option>Engelli</option><option>Elektrikli</option><option>VIP</option></select><span class="err" id="e-type"></span></div>
+          <div><label for="fDurum">Durum *</label><select id="fDurum"><option value="free">Boş</option><option value="wait">Ayrıldı</option><option value="busy">Dolu</option></select><span class="err" id="e-st"></span></div>
+          <div><label for="fPlaka">Plaka (dolu/ayrılmışsa zorunlu)</label><input id="fPlaka" placeholder="34 ABC 123"><span class="err" id="e-plate"></span></div>
+          <div><label for="fUcret">Saatlik ücret (₺) *</label><input id="fUcret" type="number" min="0" step="1" value="20"><span class="err" id="e-fee"></span></div>
+          <div class="full"><label for="fNot">Not</label><textarea id="fNot" rows="2"></textarea></div>
+        </div>
+        <div class="bar"><button class="btn" id="kaydetBtn" type="submit">Kaydet</button><button class="btn sec" id="iptalBtn" type="button">İptal</button></div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg"><p id="dlgMsg"></p><div class="bar"><button class="btn red" id="dlgYes" type="button">Evet</button><button class="btn sec" id="dlgNo" type="button">Vazgeç</button></div></dialog>
+<div id="toast" hidden role="status"></div>
+
+<script src="veri.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const DUR={free:'Boş',wait:'Ayrıldı',busy:'Dolu'};
+const RX=/^(0[1-9]|[1-7][0-9]|8[01])[A-Z]{1,3}\d{2,4}$/;
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const guzel=p=>{const m=(p||'').match(/^(\d{2})([A-Z]+)(\d+)$/);return m?m[1]+' '+m[2]+' '+m[3]:(p||'—')};
+let veri=apYukle(),duzenId=null,onayFn=null;
+
+function git(v){
+  ['dash','list','form'].forEach(x=>$('v-'+x).hidden=x!==v);
+  document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  ciz();
+}
+function ciz(){
+  const t=veri.length,c={free:0,wait:0,busy:0};veri.forEach(r=>c[r.st]++);
+  const oran=t?Math.round((c.wait+c.busy)/t*100):0,ort=t?Math.round(veri.reduce((a,r)=>a+(+r.fee||0),0)/t):0;
+  $('mCnt').textContent='('+t+')';
+  $('cards').innerHTML=[['Toplam kayıt',t,'var(--ink)'],['Boş yer',c.free,'var(--free)'],['Ayrılmış',c.wait,'var(--wait)'],['Dolu',c.busy,'var(--busy)'],['Doluluk oranı','%'+oran,'var(--ink)'],['Ort. saatlik ücret',ort+' ₺','var(--ink)']]
+    .map(k=>'<div class="card" style="border-top-color:'+k[2]+'"><b>'+k[1]+'</b><span>'+k[0]+'</span></div>').join('');
+  const son=[...veri].sort((a,b)=>(b.created||0)-(a.created||0)||b.id-a.id).slice(0,5);
+  $('son').innerHTML=son.map(r=>'<li><span><b>'+esc(r.code)+'</b> · '+esc(r.type)+' · '+esc(r.zone)+'</span><span><span class="chip '+r.st+'">'+DUR[r.st]+'</span> <span class="m">#'+r.id+'</span></span></li>').join('')||'<li class="m">Henüz kayıt yok.</li>';
+  const a=$('ara').value.trim();
+  const l=veri.filter(r=>{const s=[r.id,r.code,r.zone,r.type,DUR[r.st],r.plate,r.fee,r.note].join(' ');return !a||s.toLowerCase().includes(a.toLowerCase())||(norm(a)&&norm(s).includes(norm(a)))});
+  $('tbody').innerHTML=l.map(r=>'<tr><td>#'+r.id+'</td><td><b>'+esc(r.code)+'</b></td><td>'+esc(r.zone)+'</td><td>'+esc(r.type)+'</td><td><span class="chip '+r.st+'">'+DUR[r.st]+'</span></td><td>'+esc(guzel(r.plate))+'</td><td>'+esc(r.fee)+' ₺</td><td><button class="btn sm sec" data-a="duz" data-id="'+r.id+'">Düzenle</button> <button class="btn sm red" data-a="sil" data-id="'+r.id+'">Sil</button></td></tr>').join('');
+  $('bos').hidden=l.length>0;
+}
+function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.z);toast.z=setTimeout(()=>e.hidden=true,2500)}
+function onay(msg,fn){$('dlgMsg').textContent=msg;onayFn=fn;$('dlg').showModal()}
+$('dlgYes').onclick=()=>{$('dlg').close();if(onayFn)onayFn()};
+$('dlgNo').onclick=()=>$('dlg').close();
+
+function formDoldur(r){
+  $('fKod').value=r?r.code:'';$('fBolge').value=r?r.zone:'A Blok';$('fTur').value=r?r.type:'Normal';
+  $('fDurum').value=r?r.st:'free';$('fPlaka').value=r?guzel(r.plate).replace('—',''):'';$('fUcret').value=r?r.fee:20;$('fNot').value=r?r.note:'';
+  document.querySelectorAll('.err').forEach(e=>e.textContent='');
+  $('fBaslik').textContent=r?'Kaydı düzenle (#'+r.id+')':'Yeni kayıt';
+  $('kaydetBtn').textContent=r?'Güncelle':'Kaydet';
+}
+function yeni(){duzenId=null;formDoldur(null);git('form')}
+function dogrula(v){
+  const h={};
+  if(!v.code)h.code='Yer kodu zorunlu.';
+  else if(veri.some(r=>r.code.toLowerCase()===v.code.toLowerCase()&&r.id!==duzenId))h.code='Bu yer kodu zaten var.';
+  if(!v.zone)h.zone='Bölge zorunlu.';if(!v.type)h.type='Tür seçin.';if(!v.st)h.st='Durum seçin.';
+  if(v.st!=='free'){
+    if(!v.plate)h.plate='Dolu veya ayrılmış yer için plaka zorunlu.';
+    else if(!RX.test(v.plate))h.plate='Geçersiz plaka (örnek: 34 ABC 123).';
+    else if(veri.some(r=>r.plate===v.plate&&r.st!=='free'&&r.id!==duzenId))h.plate='Bu plaka başka bir yerde kayıtlı.';
+  }
+  if(v.fee===''||isNaN(v.fee)||+v.fee<0)h.fee='Geçerli bir ücret girin.';
+  return h;
+}
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v={code:$('fKod').value.trim(),zone:$('fBolge').value,type:$('fTur').value,st:$('fDurum').value,plate:norm($('fPlaka').value),fee:$('fUcret').value,note:$('fNot').value.trim()};
+  const h=dogrula(v);
+  ['code','zone','type','st','plate','fee'].forEach(k=>$('e-'+k).textContent=h[k]||'');
+  if(Object.keys(h).length)return;
+  const now=Date.now();
+  let r=duzenId==null?null:veri.find(x=>x.id===duzenId);
+  const yeniKayit=!r;
+  if(yeniKayit){r={id:veri.reduce((m,x)=>Math.max(m,x.id),0)+1,created:now,until:0,since:0};veri.push(r)}
+  const eski=r.st;
+  Object.assign(r,{code:v.code,zone:v.zone,type:v.type,fee:+v.fee,note:v.note,st:v.st,plate:v.st==='free'?'':v.plate});
+  if(v.st==='free'){r.until=0;r.since=0}
+  else if(v.st==='wait'){if(eski!=='wait'||!r.until)r.until=now+60000;r.since=r.since||now}
+  else{r.until=0;r.since=r.since||now}
+  apKaydet(veri);duzenId=null;toast(yeniKayit?'Kayıt eklendi.':'Kayıt güncellendi.');git('list');
+});
+$('iptalBtn').onclick=()=>{duzenId=null;git('list')};
+
+$('tbody').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const r=veri.find(x=>x.id===+b.dataset.id);if(!r)return;
+  if(b.dataset.a==='duz'){duzenId=r.id;formDoldur(r);git('form')}
+  else onay(r.code+' kaydı silinsin mi? Bu işlem ana siteden de kaldırır.',()=>{veri=veri.filter(x=>x.id!==r.id);apKaydet(veri);toast('Kayıt silindi.');ciz()});
+});
+$('ara').addEventListener('input',ciz);
+$('yeniBtn').onclick=yeni;
+$('sifirBtn').onclick=()=>onay('Tüm kayıtlar silinip örnek veri yüklensin mi?',()=>{veri=apSifirla();toast('Örnek veri yüklendi.');ciz()});
+document.querySelectorAll('#menu button').forEach(b=>b.onclick=()=>b.dataset.v==='form'?yeni():(duzenId=null,git(b.dataset.v)));
+window.addEventListener('storage',e=>{if(e.key===AP_KEY){veri=apYukle();ciz()}});
+setInterval(()=>{const y=apYukle();if(JSON.stringify(y)!==JSON.stringify(veri)&&$('v-form').hidden){veri=y;ciz()}},2000);
+git('dash');
+</script>
+</body>
+</html>
