@@ -2037,7 +2037,1113 @@ Yönetim paneli için GitHub'da enhancement etiketli bir issue açmadıysan ekle
 
 İlk madde sorunsuzsa ve issue açıldıysa ödev tamam. Bir de sunumda söylemen gereken nokta var: veriler tarayıcının localStorage'ında duruyor, yani değişiklikler sadece o bilgisayarın tarayıcısında görünür. Ödev "localStorage veya veri tabanı" dediği için bu kabul edilebilir, ama bunu kendin söylersen olgun durur.
 
+05 Ocak Ödevim
 
+ben- bu sitenin calışır linkini paylaşır mısın
+
+Çalışır bağlantıyı ben oluşturamıyorum, çünkü siteyi senin GitHub hesabın yayınlıyor. Adresi şu olacak, ama Pages'i açtıysan ve doğru dalı seçtiysen çalışır:
+
+Ana site: https://htcyagmur06.github.io/projemm/
+Yönetim paneli: https://htcyagmur06.github.io/projemm/admin.html
+
+Bu adreslerin açıldığını ben göremiyorum, o yüzden aşağıdaki adımlarla açıp kendin kontrol etmen gerekiyor.
+
+1. GitHub Pages'i aç veya dalını ayarla
+
+GitHub'da repository'nde Settings → Pages'e git.
+Build and deployment altında Source olarak Deploy from a branch seçili olsun.
+Branch olarak yönetim panelinin olduğu dalı seç: feature/admin-panel, klasör / (root). Save'e bas.
+Bir iki dakika bekle. Sayfanın üstünde "Your site is live at..." yazısı çıkınca adres hazırdır.
+
+Pages kaydedilen dalı seçmene izin vermezse, açılır listede dal görünmüyorsa, önce feature/admin-panel'i main'e birleştirip (Pull requests → New pull request → Merge) Branch olarak main'i seçebilirsin.
+
+2. Açılışı kontrol et
+Adresi Ctrl + F5 ile yenile. Sayfada park yeri haritasını ve "⚙ Yönetim paneli" butonunu görmelisin. Eski sürüm açılıyorsa birkaç dakika bekleyip tekrar dene.
+
+Bilmen gereken bir sınır: Veriler tarayıcının localStorage'ında duruyor. Linki başkasına gönderirsen onlar da siteyi açabilir ama panelde yaptığın değişiklikleri görmezler, herkes kendi tarayıcısında kendi verisiyle çalışır. Hocaya göstereceksen kendi bilgisayarında açıp canlı göstermen en sağlıklısı.
+
+Adresi açtığında bir sorun görürsen ekran görüntüsünü at, düzeltelim.
+
+Confirming the Pages build source is set to the feature branch.
+
+Ayar doğru: Branch kısmında feature/admin-panel ve / (root) seçili, üstte de "GitHub Pages source saved" yazıyor. Pages artık siteyi bu daldan yayınlayacak.
+
+Şimdi yapacakların
+
+Yayına girmesi için 1-2 dakika bekle. Sayfayı yenileyince en üstte "Your site is live at..." yazan bir kutu çıkar. Henüz çıkmadıysa Actions sekmesine bak, pages build and deployment işi yeşil tik alınca site hazırdır.
+Adresleri tarayıcıda aç:
+Ana site: https://htcyagmur06.github.io/projemm/
+Yönetim paneli: https://htcyagmur06.github.io/projemm/admin.html
+Eski sürüm gelirse Ctrl + F5 ile yenile.
+
+Kontrol et: Ana sayfada park yeri haritası ve "⚙ Yönetim paneli" butonu görünmeli. Panelde yeni kayıt ekleyip ana siteye dönünce haritaya yansıdığını dene. Bu işlem canlı sitede de aynı tarayıcıda çalışır.
+
+Bir not: Pages şu an feature/admin-panel dalını yayınlıyor. Sonradan bu dalı main'e birleştirirsen, aynı sayfada Branch'i main olarak değiştirmeyi unutma. Yoksa main'e yapılan değişiklikler canlı siteye yansımaz.
+
+Adresler açılmazsa (404 gibi) ya da sayfa boş gelirse ekran görüntüsünü at, birlikte bakalım.
+
+ben- benim bu siteyi proje dosyama koymam gerek
+
+"Proje dosyası" derken ne kastettiğini tam anlayamadım. En olası üç durum için de yapılacakları yazıyorum.
+
+1. Site bağlantısını projenin README'sine koymak
+VS Code'da README.md'yi aç. KULLANICI_ADIN.github.io/akillipark/ yazan satırı bulmak için Ctrl + F ile github.io ara ve şu şekilde değiştir:
+
+markdown
+**Canlı site:** https://htcyagmur06.github.io/projemm/
+**Yönetim paneli:** https://htcyagmur06.github.io/projemm/admin.html
+
+Kaydet (Ctrl + S), sonra terminalde:
+
+git add README.md
+git commit -m "README'ye canlı site bağlantısı eklendi"
+git push
+
+2. Bağlantıyı GitHub sayfasında görünür yapmak
+Repository ana sayfasının sağındaki About kısmındaki dişli simgesine tıkla. Website kutusuna https://htcyagmur06.github.io/projemm/ yaz, Save changes'e bas. Bağlantı repository'nin en görünür yerinde durur.
+
+3. Site dosyalarını proje klasörüne koymak
+Site dosyaları (index.html, admin.html, veri.js, style.css) zaten projemm klasörünün içinde ve GitHub'da. Ayrıca bir şey kopyalamana gerek yok. Proje klasörünü teslim edeceksen C:\Users\LENOVO\OneDrive\Masaüstü\AkilliPark\projemm klasörünü zip'leyebilirsin (bin, obj klasörleri varsa onları çıkar).
+
+Ödev dosyası bir rapor veya belge ise (Word, PDF)
+Oraya şunları yazman yeterli olur:
+
+Repository adresi: https://github.com/htcyagmur06/projemm
+Canlı site: https://htcyagmur06.github.io/projemm/
+Yönetim paneli: https://htcyagmur06.github.io/projemm/admin.html
+
+Hocan "proje dosyası" derken bunlardan hangisini kastediyor? Ödev metninde nasıl yazdığını buraya yapıştırırsan tam olarak neyi nereye koyman gerektiğini söylerim.
+
+Terminale yazdığın satırlar hata verdi ama hiçbir şey bozulmadı. Terminal, **Canlı site:** gibi yazıları komut sanıp "tanınmıyor" dedi. O satırlar terminale değil, README.md dosyasına yazılacaktı. İkinci denemede adres de githup.io diye yazılmış, doğrusu github.io.
+
+Terminalin başında PS C:\Users\LENOVO> yazıyor, yani proje klasöründe değil, bilgisayarın ana kullanıcı klasöründesin. Önceki terminallerde ...\AkilliPark\projemm> yazıyordu. Bu yüzden önce klasörü düzeltmen gerekiyor.
+
+1. Proje klasörünü aç
+VS Code'da File → Open Folder (Dosya → Klasör Aç) de, C:\Users\LENOVO\OneDrive\Masaüstü\AkilliPark\projemm klasörünü seç. Sol listede index.html, README.md gibi dosyalar görünmeli.
+
+2. README'yi düzenle
+
+Soldaki listeden README.md'ye tıkla (terminale değil, dosyaya).
+Ctrl + F ile github.io ara. KULLANICI_ADIN geçen satırı bulursun.
+O satırı şununla değiştir:
+markdown
+**Canlı site:** https://htcyagmur06.github.io/projemm/
+
+**Yönetim paneli:** https://htcyagmur06.github.io/projemm/admin.html
+
+Satırı bulamazsan dosyanın en üstüne, ilk başlığın altına yapıştır.
+4. Kodun içindeyken Ctrl + S ile kaydet.
+
+3. Yeni terminal aç ve gönder
+Terminal → New Terminal de. Satırın başında ...\projemm> yazmalı. Sonra:
+
+git branch
+
+Yıldızlı satır feature/admin-panel olmalı. Sonra:
+
+git add README.md
+git commit -m "README'ye canlı site bağlantısı eklendi"
+git push
+
+github.io yazarken up değil, ub olduğuna dikkat et. Adres yanlış olursa bağlantı açılmaz. Sorun çıkarsa terminal çıktısını at.
+
+Bu ekran bilgisayardaki AkilliPark klasörünün içi, aradığın klasör de içinde: projemm. Git deposu orada, VS Code'da bu klasörü açman gerekiyor.
+
+Ne görüyorsun
+
+projemm: GitHub'dan indirdiğin proje, yani index.html, admin.html, README.md ve .git klasörü bunun içinde. Çalışacağın klasör bu.
+Dışarıdaki dosyalar (wwwroot, Program.cs, Models.cs, style.css...): Zip'i ilk açtığında çıkan eski kopya. Bunlar Git deposu değil, bunlara dokunma.
+
+VS Code'da doğru klasörü açmak için
+
+File → Open Folder (Dosya → Klasör Aç) de.
+AkilliPark klasörüne gir, projemm klasörüne çift tıkla (içine gir), sonra alttaki Select Folder (Klasör Seç) butonuna bas.
+Sol listede index.html, admin.html, veri.js, README.md görünmeli.
+Terminal → New Terminal aç. Satırın başında ...\AkilliPark\projemm> yazmalı.
+
+Sonra README adımları aynı: README.md'yi aç, github.io geçen satırı ara ve canlı site adresini yaz (adres https://htcyagmur06.github.io/projemm/, github.io yazımına dikkat). Ctrl + S ile kaydet, ardından terminalde git add README.md, git commit -m "README'ye canlı site bağlantısı eklendi" ve git push yaz.
+
+projemm yanındaki kırmızı çarpı (✗)
+Bu OneDrive'ın simgesi, klasör masaüstünde OneDrive altında olduğu için çıkıyor ve senkronizasyon sorunu demek. Git işlemlerini genelde engellemez. İleride "dosya kullanımda" benzeri bir hata alırsan OneDrive'ı bir süre duraklat (sağ alttaki bulut simgesi → Ayarlar → Senkronizasyonu duraklat) ve tekrar dene.
+
+Klasörü açtıktan sonra sol listede ne gördüğünü ve terminalde yazan yolu yazarsan devam ederiz.
+
+ben- klasörde m readme.md dosyasını açıcam yoksa vs code de mi
+
+VS Code'da açacaksın. Klasördeki README.md'ye çift tıklarsan Not Defteri gibi başka bir programda açılabilir. O yolda da düzenleyip kaydedebilirsin, ama commit ve push adımları için zaten VS Code'a dönmen gerekecek. Hepsini tek yerde yapmak daha kolay.
+
+VS Code'da adımlar
+
+VS Code'da File → Open Folder de, AkilliPark içindeki projemm klasörünü seç.
+Soldaki dosya listesinden README.md'ye tıkla, sağda açılır.
+Ctrl + F ile github.io ara. KULLANICI_ADIN geçen satırı bulursan şununla değiştir. Bulamazsan dosyanın en üstüne, ilk başlığın altına ekle:
+markdown
+**Canlı site:** https://htcyagmur06.github.io/projemm/
+
+**Yönetim paneli:** https://htcyagmur06.github.io/projemm/admin.html
+Kodun içindeyken Ctrl + S ile kaydet.
+Terminal → New Terminal aç. Satırın başında ...\projemm> yazmalı. Sonra:
+git add README.md
+git commit -m "README'ye canlı site bağlantısı eklendi"
+git push
+
+Terminalde git push bittikten sonra GitHub'da README'yi açınca iki bağlantıyı görürsün. Sol altta feature/admin-panel yazmasına da dikkat et, çünkü Pages şu an o daldan yayın yapıyor.
+
+Doğru yerdesin: soldaki klasörün adı projemm, sol altta feature/admin-panel yazıyor ve terminalin başında ...\AkilliPark\projemm> görünüyor. index.html, admin.html ve veri.js de listede. Bundan sonrası kolay.
+
+Önce bir uyarı: Sekmelerde iki tane README.md açık. İkincisinin yolu ...\yabancıdil ile bitiyor, o başka bir dersin dosyası. Onu düzenleme ve kaydetme. Sağındaki X ile kapatabilirsin. Düzenleyeceğin, soldaki listede projemm altında seçili olan README.md.
+
+1. Canlı site satırını bul
+
+Soldaki projemm altındaki README.md'ye tıkla, kodun içine bir kere tıkla.
+Ctrl + Home ile dosyanın en başına git.
+Ctrl + F ile github.io ara. Şu satırı bulursun:
+**Canlı prototip:** https://KULLANICI_ADIN.github.io/akillipark/ ...
+
+2. Satırı değiştir
+Esc ile arama kutusunu kapat, o satırı seçip silip yerine şunu yaz:
+
+markdown
+**Canlı site:** https://htcyagmur06.github.io/projemm/
+
+**Yönetim paneli:** https://htcyagmur06.github.io/projemm/admin.html
+
+Satırı bulamazsan ilk başlığın (# AkıllıPark: ...) altına, boş bir satır bırakarak yapıştır.
+
+3. Kaydet ve gönder
+Kodun içindeyken Ctrl + S ile kaydet. Sonra terminale tıklayıp sırayla:
+
+git add README.md
+git commit -m "README'ye canlı site bağlantısı eklendi"
+git push
+
+4. Kontrol
+Birkaç saniye sonra GitHub'da feature/admin-panel dalında README'nin en üstünde iki bağlantıyı görürsün. Üzerine tıklayınca site açılmalı. Açılmazsa 1-2 dakika bekle, Pages siteyi yeniden oluşturuyor olabilir.
+
+Adım sonucunu ya da bir hata çıkarsa terminal ekranını at, devam edelim.
+
+Aradığın kutuya githup.io yazmışsın ve 1 eşleşme bulmuş. Yani README'deki bu satırda adres github.io yerine githup.io (p ile) yazılı. Bu hâliyle bağlantı çalışmaz. Ayrıca satırın sonunda "kendi adresinle değiştir" notu da duruyor.
+
+Yapman gerekenler
+
+Esc ile arama kutusunu kapat.
+satırın (**Canlı prototip:** ...) başına tıkla, Home tuşuna bas, Shift + End ile satırı seç ve Delete ile sil.
+Yerine şunu yaz (kopyalayıp yapıştırmanı öneririm, yazım hatası olmasın):
+markdown
+**Canlı site:** https://htcyagmur06.github.io/projemm/
+
+**Yönetim paneli:** https://htcyagmur06.github.io/projemm/admin.html
+
+Adreste github.io olmalı, githup.io değil.
+
+Kodun içindeyken Ctrl + S ile kaydet.
+Terminale tıklayıp sırayla:
+git add README.md
+git commit -m "README'ye canlı site bağlantısı eklendi"
+git push
+
+Kontrol
+GitHub'da feature/admin-panel dalında README'yi aç. İki satırın mavi, tıklanabilir bağlantı olarak göründüğünü ve tıklayınca sitenin açıldığını gör. Açılmazsa 1-2 dakika bekleyip tekrar dene.
+
+ben- home tuşu hangisi
+
+Home tuşu klavyede genelde sağ üst tarafta, End, Page Up ve Page Down tuşlarının yanında durur. Dizüstü bilgisayarlarda ayrı bir tuş olmayabilir, o zaman Fn tuşunu basılı tutup sol ok (←) tuşuna basman gerekir. End için de Fn ile sağ ok (→) kullanılır.
+
+Tuşa hiç gerek yok, daha kolayı
+
+Değiştirmek istediğin satırın (**Canlı prototip:** ...) üzerine fareyle üç kere hızlıca tıkla. Satırın tamamı seçilir.
+Delete (veya Backspace) tuşuna bas, satır silinir.
+Aşağıdaki yazıyı yapıştır:
+markdown
+**Canlı site:** https://htcyagmur06.github.io/projemm/
+
+**Yönetim paneli:** https://htcyagmur06.github.io/projemm/admin.html
+
+Sonra Ctrl + S ile kaydedip terminalde git add README.md, git commit -m "README'ye canlı site bağlantısı eklendi" ve git push komutlarını yaz.
+
+Üç tıklamada tüm satır seçilmezse satırın başından sonuna kadar fareyi basılı tutarak sürükleyip seç, aynı şekilde Delete ile sil.
+
+Committing the staged admin panel changes.
+
+Her şey gönderilmiş. Terminalde iki işaret var:
+
+[feature/admin-panel 28fe68b] README'ye canlı site bağlantısı eklendi ve 1 file changed, 3 insertions(+), 1 deletion(-): commit yapılmış, eski githup.io satırı silinip yerine yeni satırlar eklenmiş.
+c2ec668..28fe68b  feature/admin-panel -> feature/admin-panel: push GitHub'a ulaşmış.
+
+Yukarıdaki ilk git commt yazan satır bir yazım hatasıydı (commit olacaktı), sonra doğrusunu yazınca çalışmış, sorun yok.
+
+GitHub'da kontrol et
+
+https://github.com/htcyagmur06/projemm adresini aç.
+Dal menüsünden feature/admin-panel'i seç ve README'nin en üstüne bak. Canlı site ve Yönetim paneli bağlantıları mavi, tıklanabilir olmalı.
+Bağlantıya tıkla. Site açılmalı. Pages yeni commit'ten sonra siteyi yeniden oluşturduğu için 1-2 dakika sürebilir. Hâlâ eski sayfa gelirse Ctrl + F5 ile yenile.
+
+Canlı siteyi dene
+https://htcyagmur06.github.io/projemm/ adresinde park yeri haritası ve "⚙ Yönetim paneli" butonu görünmeli. Panelde yeni kayıt ekleyip ana siteye dönünce haritaya yansıdığını dene. Sayfayı yenileyince kayıtlar kaybolmamalı.
+
+Ödev için kalan işler: yönetim paneli için enhancement etiketli bir issue açtıysan tamam, açmadıysan aç. Hoca main'e birleştirmeyi istiyorsa Pull requests → New pull request ile feature/admin-panel'i main'e al. Sonra Pages ayarında Branch'i main yapmayı unutma.
+
+Bağlantılar açılmazsa veya sitede bir şey beklediğin gibi çalışmazsa ekran görüntüsünü at, birlikte bakalım.
+
+Bu ekran main dalının görünümü, bu yüzden admin.html ve veri.js burada yok. Bunlar feature/admin-panel dalında, sorun yok. Dosyaları görmek için sol üstteki main yazan menüden feature/admin-panel'i seç.
+
+Ekranda gördüklerim
+
+Issues 7: Yeni issue'lar açılmış görünüyor. Yönetim paneli için olan issue'nun enhancement etiketli olduğunu Issues sekmesinden bir kontrol et.
+Pull requests 1: Açık bir pull request var. Hangisi olduğunu görmek için sekmeye tıkla. Yönetim panelinin PR'ı değilse (başlığında README yazıyorsa, önceki özelliklerden kalmış olabilir) şimdilik dokunma.
+8 Branches: feature/arama, feature/filtre-siralama, feature/yer-detay, feature/admin-panel, docs/ai-log ve diğer eski dallar burada. Ödevin istediği dallar tamam.
+"Your main branch isn't protected" kutusu: Bir uyarı, ödevle ilgisi yok. Dismiss deyip kapatabilirsin.
+
+Yönetim panelini main'e almak istiyorsan (ödev istiyorsa veya siteyi ana dalda görmek istersen):
+
+Pull requests → New pull request'e tıkla.
+base: main, compare: feature/admin-panel seç, Create pull request'e bas.
+Açıklamaya Closes #numara yaz (yönetim paneli issue'sunun numarası), tekrar Create pull request.
+"Able to merge" yazarsa Merge pull request → Confirm merge.
+Sonra Settings → Pages'te Branch'i main yap ve Save'e bas.
+
+"This branch has conflicts" çıkarsa ekran görüntüsünü at, çakışmayı birlikte çözeriz.
+
+Ödev main'e birleştirmeyi istemiyorsa yapman gereken bir şey yok. Panel feature/admin-panel dalında ve Pages oradan yayınlıyor. Ne yapmak istediğini yaz, oradan devam edelim.
+
+Checking which branch the comparison uses.
+
+Bu "Compare changes" ekranı, ama iki tarafta da main seçili, o yüzden karşılaştıracak bir fark yok. compare tarafını feature/admin-panel yapman gerekiyor.
+
+Yapacakların
+
+Sağdaki compare: main butonuna tıkla.
+Açılan listeden feature/admin-panel'i seç. Listede görünmezse kutuya admin yazıp ara.
+base kısmı main kalsın. Satır "base: main ← compare: feature/admin-panel" şeklinde olmalı.
+Sayfa yenilenir, altta değişen dosyalar (admin.html, veri.js, index.html, README.md) görünür. Sağ taraftaki yeşil Create pull request butonuna bas.
+Başlığı bırak, açıklamaya Closes #numara yaz (yönetim paneli issue'sunun numarası, Issues sekmesinde başlığın yanında # ile görürsün). Tekrar Create pull request'e bas.
+
+Sonra
+
+"Able to merge" (yeşil tik) yazarsa Merge pull request → Confirm merge'e bas. Birleşince panel main'e girer.
+"This branch has conflicts" yazarsa ekran görüntüsünü at, çakışmayı birlikte çözeriz. Önceki dallar aynı index.html dosyasını değiştirdiği için çıkabilir.
+
+Birleştirdikten sonra tek bir ayar kaldı: Settings → Pages'te Branch'i feature/admin-panel'den main'e çevirip Save'e bas. Yoksa canlı site eski daldan yayınlanmaya devam eder, yine de çalışır ama artık main güncel olduğu için main en doğrusu.
+
+Checking the existing pull request against the compare page.
+
+Pull request zaten açılmış, yeni bir tane açmana gerek yok. Sayfada Feature/admin panel #10 ve altında Closes #9 yazıyor. Yani yönetim paneli issue'su (#9) bu PR'a bağlı, birleştirince otomatik kapanacak. Ayrıca üstte yeşil Able to merge yazıyor, çakışma yok.
+
+Ne yapacaksın
+
+Sağdaki yeşil View pull request butonuna tıkla.
+Açılan sayfada aşağı kaydır, yeşil Merge pull request butonuna bas.
+Confirm merge'e bas.
+"Pull request successfully merged and closed" yazısını görünce tamamdır. İstersen yanındaki Delete branch butonunu şimdilik kullanma, dal ödev için durmalı.
+
+Gördüklerimin özeti
+
+3 commit var: yönetim paneli, README'ye yönetim paneli ve README'ye canlı site bağlantısı.
+4 dosya değişmiş (index.html, admin.html, veri.js, README.md), 342 satır eklenmiş.
+Altta README'de eski satır (kırmızı, githup.io ve "kendi adresinle değiştir" yazan) siliniyor, yerine yeni bağlantılar geliyor.
+
+Birleştirdikten sonra
+
+Settings → Pages'e git, Branch'i feature/admin-panel'den main'e çevir, klasör / (root) kalsın, Save'e bas.
+1-2 dakika sonra https://htcyagmur06.github.io/projemm/ adresini Ctrl + F5 ile yenile, panelin butonunu gör.
+Issues sekmesinde #9'un kapandığını kontrol et.
+
+Merge sırasında bir hata çıkarsa ya da Pages ayarında takılırsan ekran görüntüsünü at.
+
+Reviewing the pull request page before merging.
+
+Her şey hazır. PR Open durumunda, "All checks have passed" yazıyor ve sağdaki Development kısmında yönetim paneli issue'sunun bu PR'a bağlı olduğu görünüyor. Birleştirince o issue otomatik kapanacak.
+
+Birleştirme butonu
+Ekranın alt kısmında, "All checks have passed" kutusunun hemen altında. Sayfayı aşağı kaydır:
+
+Yeşil Merge pull request butonuna bas.
+Çıkan kutuda Confirm merge'e bas.
+"Pull request successfully merged and closed" yazısını görünce tamamdır. Delete branch butonunu kullanma, dal ödev için durmalı.
+
+Canlı siteyi hemen görmek için
+"GitHub Pages deployed to github-pages 7 minutes ago" satırının yanındaki View deployment butonu yayınlanan sitenin adresini açar. Önce onu tıklayıp sitenin çalıştığını görebilirsin.
+
+Birleştirdikten sonra
+
+Issues sekmesinde yönetim paneli issue'sunun (#9) kapandığını kontrol et.
+Settings → Pages'te Branch'i feature/admin-panel'den main'e çevirip Save'e bas. Yoksa Pages hâlâ eski daldan yayınlar.
+1-2 dakika sonra https://htcyagmur06.github.io/projemm/ adresini Ctrl + F5 ile yenile. Park yeri haritası ve "⚙ Yönetim paneli" butonu görünmeli.
+
+Sağdaki Labels: None yet yazısı PR'ın etiketi, issue'nun etiketi değil. Ödev için issue'daki enhancement yeterli, PR'a etiket eklemene gerek yok.
+
+Merge'den sonra bir hata veya beklenmedik bir ekranla karşılaşırsan ekran görüntüsünü at.
+
+Bu bir hata değil, GitHub birleştirme için çakışma olup olmadığını kontrol ediyor. Ekranda "Checking for the ability to merge automatically..." yazıyor ve Merge pull request butonu bu yüzden gri. Kontrol bitince yeşile döner.
+
+Yapacakların
+
+5-10 saniye bekle.
+Buton yeşile dönmediyse sayfayı yenile (F5).
+Yeşil Merge pull request butonuna bas, sonra Confirm merge'e bas.
+
+Daha önce karşılaştırma ekranında "Able to merge" yazdığı için çakışma çıkmaması beklenir. Yenilemeden sonra "This branch has conflicts that must be resolved" yazarsa ekran görüntüsünü at, birlikte çözeriz.
+
+Birleştirme bittikten sonra Settings → Pages'te Branch'i main yapmayı unutma.
+
+ben- eksiğimiz var mı
+
+Evet, eksik var, ve en büyüğü ödevin asıl isteği.
+
+İstenen	Durum
+1. En az bir yapay zekâ destekli özellik (chatbot, akıllı öneri, akıllı arama vb.)	Eksik. Projede şu an yapay zekâ özelliği yok. Arama ve filtreleme normal kod, yapay zekâ sayılmaz.
+Commit işlemleri, açıklayıcı mesajlar	Alışkanlığın var, yeni özellik için de aynısını yapacağız.
+ai-log.md güncellemesi	Eksik. Dosyanın adı şu an ai_log_md (alt çizgili, .md uzantısız), ödev ise ai-log.md diyor. Yeni özelliği ve yapay zekâdan nasıl yararlandığını da içine yazman gerekiyor.
+Yayınlama (GitHub Pages)	Yarım. Site yayında, ama PR #10 henüz birleştirilmedi ve Pages ayarı hâlâ feature/admin-panel dalında.
+Yapay zekâ özelliğinin yayındaki sitede de çalışması	Özellik olmadığı için henüz yok.
+Teslim: site bağlantısı, GitHub bağlantısı, ai-log.md, ekran görüntüsü	Bağlantılar hazır. ai-log.md ve ekran görüntüsü, özellik bitince tamamlanır.
+
+İlk yapılacak: Önce PR #10'u birleştir (Merge pull request → Confirm merge), sonra Settings → Pages'te Branch'i main yap. Böylece yönetim paneli tamamen bitmiş olur ve yeni özelliği temiz bir main üzerine ekleriz.
+
+Yapay zekâ özelliği için önerim: "Park Asistanı" sohbet kutusu. Sürücü "Engelli yeri boş mu?", "Girişe en yakın boş yer hangisi?" veya "Elektrikli araç şarj yeri var mı?" diye sorar, asistan park yerlerinin güncel durumuna bakıp cevap verir. Projenin konusuna uyuyor ve yönetim panelinde girdiğin verileri kullanıyor.
+
+Bir sorun var: GitHub Pages sitesi herkese açık olduğu için yapay zekâ servisinin API anahtarını sayfanın koduna koyamazsın, kolayca çalınır. Üç yol var:
+
+Küçük bir ara sunucu (Netlify veya Cloudflare fonksiyonu): Anahtar gizli kalır, gerçek bir yapay zekâ modeli kullanılır. En doğrusu bu, ama kurulumu 30-40 dakika sürer. Ödev Netlify yayınına da izin veriyor.
+Anahtar gerektirmeyen tarayıcı tabanlı bir servis (ör. Puter.js): Kurulumu çok kolay, ama üçüncü bir servise bağımlı ve ilk kullanımda giriş penceresi çıkabilir. Çalıştığını ben burada deneyemem.
+Kural tabanlı akıllı öneri: Yapay zekâ modeli kullanmaz, hocan "yapay zekâ" saymayabilir. Önermiyorum.
+
+Hangisini istiyorsun? Netlify hesabın varsa veya açmaya hazırsan 1'i, hızlı bir çözüm istiyorsan 2'yi yazarak başlayalım.
+
+1
+
+Yapay zekâ özelliği hazır: sitede 🤖 Park Asistanı adında bir sohbet kutusu olacak. Ziyaretçi "Girişe en yakın boş yer hangisi?" gibi sorular sorar, asistan haritadaki güncel duruma bakıp cevap verir. Yönetim panelinde girdiğin veriler (tür, ücret, durum) cevaplara yansır.
+
+Fonksiyonu sahte bir API ile test ettim. Gerçek Gemini'ye ve tarayıcıda sohbet kutusuna ben bağlanamadım, bu yüzden ilk gerçek deneme sende olacak.
+
+Nasıl çalışıyor
+
+Sohbet kutusu soruyu ve park yeri durumunu (plakalar gönderilmez) asistan.mjs fonksiyonuna yollar. Fonksiyon Google Gemini API'sini çağırır. API anahtarı kodda değil, Netlify'ın ortam değişkeninde durur, GitHub'da görünmez.
+
+1. Önce PR #10'u birleştir
+
+Önceki yönetim paneli PR'ını Merge pull request → Confirm merge ile tamamla.
+
+2. Gemini API anahtarı al (ücretsiz katman var)
+aistudio.google.com'a Google hesabınla gir.
+Get API key → Create API key de, anahtarı kopyala.
+Anahtarı koda, GitHub'a veya sohbete yazma. Yanlışlıkla paylaşırsan AI Studio'dan silip yenisini oluştur.
+3. Branch ve dosyalar
+
+Terminalde (projemm klasöründe):
+
+git checkout main
+git pull origin main
+git checkout -b feature/ai-asistan
+
+VS Code'da projemm'e sağ tıkla → New File:
+
+Adı netlify/functions/asistan.mjs, içeriği sohbetteki asistan.mjs dosyası. Eğik çizgili adı yazınca VS Code klasörleri kendisi oluşturur.
+Adı netlify.toml, içeriği sohbetteki netlify.toml dosyası.
+Mevcut index.html'in içeriğini site-ai-index.html içeriğiyle değiştir (Ctrl + A, yapıştır, kodun içindeyken Ctrl + S).
+git add index.html netlify.toml netlify
+git commit -m "Yapay zekâ destekli park asistanı eklendi (Netlify Function + Gemini)"
+git push -u origin feature/ai-asistan
+
+GitHub'da PR aç ve birleştir (yanına Closes #numara yazabilirsin, yeni issue açarsan).
+
+4. Netlify'da yayınla
+netlify.com → Sign up with GitHub.
+Add new site → Import an existing project → GitHub → projemm.
+Branch: main. Build command boş, Publish directory . kalsın. Deploy'a bas.
+Site configuration → Environment variables → Add a variable: Key GEMINI_API_KEY, Value: anahtarın.
+Deploys → Trigger deploy → Deploy site (anahtarın devreye girmesi için).
+Çıkan https://....netlify.app adresini aç, sağ alttaki 🤖 butonuna tıkla ve bir soru sor.
+
+Hata çıkarsa: "kod 404" gibi bir mesaj görürsen model adı değişmiş olabilir. AI Studio'da güncel bir flash modelin adına bak, Netlify'da GEMINI_MODEL değişkenini o ada ayarla (örnek: gemini-3.5-flash) ve tekrar deploy et. "GEMINI_API_KEY tanımlı değil" yazarsa 4. ve 5. adımı kontrol et.
+
+Önemli: Asistan GitHub Pages adresinde çalışmaz, sadece Netlify adresinde. Teslimde Netlify bağlantısını ver.
+
+5. ai-log.md
+
+Dosya adı şu an ai_log_md, ödev ai-log.md istiyor. Terminalde:
+
+git mv ai_log_md ai-log.md
+
+Dosyanın en altına şunu ekle (kendi deneyimine göre düzenle):
+
+markdown
+## Yapay Zekâ Destekli Park Asistanı
+
+- **Kullanılan araçlar:** Claude (kod yazma ve hata ayıklama yardımı), Google Gemini API (sitedeki asistanın cevap üretmesi).
+- **Eklenen özellik:** Sürücülerin doğal dille soru sorabildiği "Park Asistanı". Sohbet kutusu, haritadaki güncel park yeri verisini Netlify Function üzerinden Gemini'ye gönderir. Asistan boş yer, engelli/elektrikli yer ve ücret sorularını cevaplar.
+- **Yapay zekâdan nasıl yararlandım:** Claude'dan özelliğin tasarımını (API anahtarının gizli kalması için sunucu fonksiyonu kullanma kararı), fonksiyon kodunu ve sohbet arayüzünü istedim, kodları projeme ekleyip kendi ortamımda deneyip düzelttim. Plaka bilgisinin yapay zekâya gönderilmemesi gibi gizlilik kararlarını da birlikte verdik.
+- **Test:** Yayınlanan sitede (Netlify) örnek sorular sorarak asistanın çalıştığını doğruladım.
+
+Commit:
+
+git add ai-log.md
+git commit -m "ai-log.md güncellendi: yapay zekâ asistanı eklendi"
+git push
+6. Teslim listesi
+Netlify site bağlantısı
+https://github.com/htcyagmur06/projemm
+ai-log.md
+Ekran görüntüsü: asistanın bir soruya cevap verdiği an (Netlify adresinde çek)
+
+README'ye **Canlı site (yapay zekâ asistanı dahil):** https://....netlify.app satırını eklemeyi unutma.
+
+Netlify'da veya Gemini anahtarında takılırsan ekran görüntüsünü at, birlikte bakarız.
+
+ben- bana şimdi sırayla neler yapmam gerektiğini anlat
+
+Planning the numbered steps for the answer.
+
+Aşağıdaki sırayla ilerle. Her adım bitince bir sonrakine geç.
+
+A. Hazırlık
+
+1. PR #10'u birleştir (GitHub)
+Pull requests → Feature/admin panel #10 → yeşil Merge pull request → Confirm merge. Issue #9 kendiliğinden kapanır.
+
+2. Gemini API anahtarı al
+aistudio.google.com → Google hesabınla gir → Get API key → Create API key → anahtarı kopyala, bir yere not et. Kimseye gösterme, koda yazma.
+
+B. Kodu ekle (VS Code)
+
+3. Yeni branch aç. Terminalde (...\projemm> yazan yerde) sırayla:
+
+git checkout main
+git pull origin main
+git checkout -b feature/ai-asistan
+
+4. Dosyaları oluştur
+
+projemm'e sağ tıkla → New File → adı netlify/functions/asistan.mjs → sohbetteki asistan.mjs içeriğini yapıştır → Ctrl + S.
+Yine New File → adı netlify.toml → netlify.toml içeriğini yapıştır → Ctrl + S.
+index.html'i aç → Ctrl + A → site-ai-index.html içeriğini yapıştır → Ctrl + S.
+
+5. ai-log dosyasını düzenle
+Terminalde:
+
+git mv ai_log_md ai-log.md
+
+ai-log.md'yi aç, en alta bir önceki mesajdaki "Yapay Zekâ Destekli Park Asistanı" bölümünü ekle, Ctrl + S.
+
+6. Gönder
+
+git add index.html netlify.toml netlify ai-log.md
+git commit -m "Yapay zekâ destekli park asistanı eklendi (Netlify Function + Gemini)"
+git push -u origin feature/ai-asistan
+
+7. PR aç ve birleştir (GitHub)
+Pull requests → New pull request → base main, compare feature/ai-asistan → Create pull request → Merge pull request → Confirm merge.
+
+C. Yayınla (Netlify)
+
+8. Siteyi kur
+
+netlify.com → Sign up with GitHub.
+Add new site → Import an existing project → GitHub → projemm.
+Branch main, Build command boş, Publish directory . → Deploy.
+Site configuration → Environment variables → Add a variable: Key GEMINI_API_KEY, Value: anahtarın.
+Deploys → Trigger deploy → Deploy site.
+
+9. Dene
+Netlify'ın verdiği https://....netlify.app adresini aç, sağ alttaki 🤖 Park Asistanı butonuna bas ve "Kaç yer boş?" diye sor. Cevap geliyorsa özellik çalışıyor.
+
+D. Teslim
+
+10. Son işler
+
+Asistanın cevap verdiği anın ekran görüntüsünü al.
+README'ye **Canlı site:** https://....netlify.app satırını ekle, commit ve push et.
+Teslim edeceklerin: Netlify adresi, https://github.com/htcyagmur06/projemm, ai-log.md, ekran görüntüsü.
+
+Takılırsan: "Kod 404" gibi bir hata çıkarsa model adı değişmiştir. AI Studio'da güncel bir flash modelin adına bakıp Netlify'da GEMINI_MODEL değişkenine yaz, tekrar deploy et. Asistan GitHub Pages adresinde çalışmaz, sadece Netlify adresinde.
+
+Hangi adımdaysan ve ne gördüğünü yaz, oradan devam edelim.
+
+ben- söylediğinde feature nerde
+Locating the pull request tab in the repository.
+
+"Feature/admin panel" bir menü ya da buton değil, bu pull request'in adı. Önceki ekran görüntünde de başlıkta "Feature/admin panel #10" yazıyordu.
+
+Bulmanın en kolay yolu
+Tarayıcıya şu adresi yaz:
+
+https://github.com/htcyagmur06/projemm/pull/10
+
+Menüden bulmak için
+
+https://github.com/htcyagmur06/projemm adresini aç.
+Üstteki sekmelerden Pull requests'e tıkla (yanında açık PR sayısı yazar).
+Listede Feature/admin panel başlıklı satıra tıkla.
+
+Sayfa açılınca
+
+En alta kaydır, "All checks have passed" kutusunun altındaki yeşil Merge pull request butonuna bas.
+Confirm merge'e bas.
+"Pull request successfully merged and closed" yazısını görünce tamamdır.
+
+Listede göremezsen
+
+Sekmede Closed yazan bir filtre varsa Open'a tıkla, zaten birleştirilmiş olabilir. Birleştirilmişse Merged yazar ve tekrar yapmana gerek yok. Doğrudan 2. adıma (Gemini API anahtarı) geçebilirsin.
+Hiç PR göremiyorsan New pull request ile base: main, compare: feature/admin-panel seçip yeniden aç. İçine Closes #9 yaz.
+
+Sayfada ne gördüğünü yazarsan devam edelim.
+
+ben- nerde
+
+Merge confirmed; locating the next step.
+
+Birleştirme tamamlandı. Ekranda "Pull request successfully merged and closed" yazıyor. Yani 1. adım bitti, aradığın buton artık yok çünkü iş yapıldı.
+
+Bu ekranda yapma:
+
+Delete branch butonuna basma. feature/admin-panel dalı ödev için durmalı.
+Alttaki Comment kutusuna da bir şey yazman gerekmiyor.
+
+Kontrol (isteğe bağlı): Issues sekmesinde yönetim paneli issue'sunun (#9) kapandığını görebilirsin. Kapanmışsa PR'ın Closes #9 yazısı çalışmış demektir.
+
+Sıradaki adım: Gemini API anahtarı (2. adım)
+
+Tarayıcıda aistudio.google.com adresini aç ve Google hesabınla giriş yap.
+Sol menüden Get API key'e tıkla.
+Create API key'e bas (proje seçmen istenirse yeni proje oluşturmayı seç).
+Çıkan anahtarı kopyala ve Not Defteri'ne geçici olarak yapıştır. Netlify adımında lazım olacak.
+
+Anahtarı GitHub'a, koda veya sohbete yazma.
+
+Anahtarı aldıktan sonra 3. adıma (VS Code'da git checkout main, git pull origin main ve yeni branch açma) geçeriz. Anahtar ekranında takılırsan ekran görüntüsünü at.
+
+dün gemini verileri çalındı diye bir haber çıktı doğru olur mu verilerimi vermem
+
+Haber doğru, ama haberin içeriği "kullanıcı verileri çalındı" değil, "model kodu çalındı". Fark önemli.
+
+Ne olmuş
+
+Google, 24-25 Aralık'ta bağımsız bir bulut test ortamına yetkisiz erişim olduğunu ve iki Gemini modelinin kod kopyalarının ele geçirildiğini açıkladı. yenisafak
+Saldırgan bu ortama bir çalışana ait kimlik bilgisiyle ilgili bir açıktan yararlanarak girmiş. blog
+Google'a göre müşteri, kullanıcı veya eğitim verilerine yetkisiz erişim bulgusu yok. Saldırganın erişimi de engellenmiş. yenisafak
+Bir haber ise Google'ın çalınan materyalin tam kapsamını açıklamadığını belirtiyor. Yani bu açıklama Google'ın şu anki bulgusu, soruşturma sürüyor olabilir. interestingengineering
+
+Ben bu açıklamaları Google'ın kendi blog yazısı ve haber kaynaklarından okudum, olayın tamamını doğrulayamam.
+
+Senin projende neyi paylaşmış olursun
+
+API anahtarı için: Zaten sahip olduğun Google hesabınla AI Studio'ya girersin. Yeni bir kişisel bilgi vermezsin.
+Asistana giden veri: Sorulan soru ile park yerlerinin durumu (kod, boş/dolu, tür, ücret). Plakalar gönderilmiyor, kişisel bilgi yok. Çalınan şeyin model kodu olması, bu verilerin riskini de değiştirmiyor.
+Dikkat edeceğin tek şey: Ücretsiz API katmanlarında gönderilen içerik genelde hizmeti geliştirmek için kullanılabilir. Bu yüzden sohbet kutusuna kendi adını, telefonunu, gerçek plakanı gibi kişisel bilgileri yazma. Kullanım şartlarını AI Studio'da kendin de kontrol et.
+
+Karar senin. Bu haberden sonra bile risk düşük, ama rahat değilsen iki seçenek var:
+
+Devam et: Sadece örnek park verisiyle ve kişisel bilgi yazmadan kullan.
+Başka bir sağlayıcıya geç: Aynı fonksiyonun içindeki API çağrısını değiştirebilirim (ücretsiz katmanı olan başka servisler var). Netlify ve sohbet kutusu aynen kalır, sadece sağlayıcı ve anahtar değişir. Hangisini kullanmak istediğini yaz, ona göre uyarlayayım.
+
+Hangisini seçersen seç, API anahtarını kodda veya GitHub'da tutmayacağız, sadece Netlify'ın ortam değişkeninde duracak.
+
+ben- yol
+
+Sağlayıcıyı Groq yaptım. Ücretsiz katmanı var, anahtar almak kolay ve kredi kartı istemiyor. Groq, Meta'nın açık Llama modelini çalıştırıyor. Değişen tek şey sunucu fonksiyonu, sohbet kutusu aynı kalıyor. Fonksiyonu sahte bir API ile test ettim, gerçek Groq'a ve tarayıcıya ben bağlanamadım, ilk gerçek deneme sende olacak.
+
+Neler değişti, neler aynı
+Yeni: asistan-groq.mjs. Daha önce verdiğim asistan.mjs (Gemini) dosyasını kullanma.
+Aynı: netlify.toml ve site-ai-index.html olduğu gibi kullanılacak.
+Ortam değişkeni adı değişti: GEMINI_API_KEY yerine GROQ_API_KEY.
+Sırayla yapacakların
+
+1. Groq API anahtarı al
+console.groq.com adresine git, giriş yap (Google veya GitHub hesabıyla olur). API Keys → Create API Key de, anahtarı kopyalayıp Not Defteri'ne geçici yapıştır. Koda, GitHub'a veya sohbete yazma.
+
+2. Yeni branch aç (VS Code terminali)
+
+git checkout main
+git pull origin main
+git checkout -b feature/ai-asistan
+
+3. Dosyaları oluştur
+
+projemm'e sağ tıkla → New File → adı netlify/functions/asistan.mjs. İçeriğine asistan-groq.mjs dosyasının içeriğini yapıştır, Ctrl + S. (Dosya adı asistan.mjs kalsın, içi Groq sürümü olsun.)
+New File → netlify.toml → netlify.toml içeriğini yapıştır, Ctrl + S.
+index.html'i aç → Ctrl + A → site-ai-index.html içeriğini yapıştır → Ctrl + S.
+
+4. ai-log dosyasını güncelle
+
+git mv ai_log_md ai-log.md
+
+ai-log.md'nin en altına şunu ekle:
+
+markdown
+## Yapay Zekâ Destekli Park Asistanı
+
+- **Kullanılan araçlar:** Claude (kod yazma ve hata ayıklama yardımı), Groq API üzerinden çalışan Llama modeli (sitedeki asistanın cevap üretmesi).
+- **Eklenen özellik:** Sürücülerin doğal dille soru sorabildiği "Park Asistanı". Sohbet kutusu, haritadaki güncel park yeri verisini Netlify Function üzerinden yapay zekâ modeline gönderir. Asistan boş yer, engelli/elektrikli yer ve ücret sorularını cevaplar.
+- **Yapay zekâdan nasıl yararlandım:** Claude'dan özelliğin tasarımını (API anahtarının gizli kalması için sunucu fonksiyonu kullanma kararı), fonksiyon kodunu ve sohbet arayüzünü istedim. Kodları projeme ekleyip kendi ortamımda deneyip düzelttim. Gemini ile ilgili güvenlik haberini görünce sağlayıcıyı Groq'a çevirdim. Plaka gibi kişisel verilerin yapay zekâya gönderilmemesine de birlikte karar verdik.
+- **Test:** Yayınlanan sitede (Netlify) örnek sorular sorarak asistanın çalıştığını doğruladım.
+
+Son satırı, gerçekten test ettikten sonra bırak.
+
+5. Gönder
+
+git add index.html netlify.toml netlify ai-log.md
+git commit -m "Yapay zekâ destekli park asistanı eklendi (Netlify Function + Groq)"
+git push -u origin feature/ai-asistan
+
+GitHub'da Pull requests → New pull request ile feature/ai-asistan'ı main'e birleştir.
+
+6. Netlify'da yayınla
+
+netlify.com → Sign up with GitHub.
+Add new site → Import an existing project → GitHub → projemm.
+Branch main, Build command boş, Publish directory . → Deploy.
+Site configuration → Environment variables → Add a variable: Key GROQ_API_KEY, Value anahtarın.
+Deploys → Trigger deploy → Deploy site.
+
+7. Dene
+Netlify'ın verdiği https://....netlify.app adresini aç, sağ alttaki 🤖 Park Asistanı'na bas ve "Kaç yer boş?" diye sor.
+
+Hata çıkarsa
+"kod 400" veya "kod 404": Model adı değişmiş olabilir. console.groq.com'da modeller listesinden güncel bir sohbet modelinin adını bul, Netlify'da GROQ_MODEL adlı değişken ekle, tekrar deploy et.
+"GROQ_API_KEY tanımlı değil": 4. ve 5. adımı kontrol et, değişkeni ekledikten sonra yeniden deploy etmen gerekiyor.
+"Asistan şu an yoğun": Ücretsiz katmanın limiti dolmuş, birkaç dakika bekle.
+
+Hiçbir servisin riski sıfır değil, ama bu tasarımda yapay zekâya sadece örnek park verisi ve sorduğun soru gidiyor. Sohbet kutusuna kişisel bilgi yazmamaya devam et.
+
+Takıldığın adımda ekran görüntüsünü at, oradan devam edelim.
+
+Asistan groq
+Kod
+·MJS
+
+ben- ben gemini üzerinden yapmak istiyorum
+
+Gemini sürümünü yeniden hazırladım: asistan-gemini.mjs. Daha önce Groq'a geçerken eski Gemini dosyasını silmiştim, bu yüzden yeni bir dosya olarak aldım. İçeriği öncekiyle aynı. Fonksiyonu sahte bir API ile test ettim, gerçek Gemini'ye ve tarayıcıya ben bağlanamadım, ilk gerçek deneme sende olacak.
+
+Gemini'yi seçmen sorun değil. Haberde Google, çalınanın model kodu olduğunu ve kullanıcı verilerine erişim bulgusu olmadığını söylemişti. Yine de sohbet kutusuna kişisel bilgi yazma.
+
+Sırayla yapacakların
+
+1. Gemini API anahtarı al
+aistudio.google.com → Google hesabınla gir → Get API key → Create API key → anahtarı kopyala, Not Defteri'ne geçici yapıştır. Koda, GitHub'a veya sohbete yazma.
+
+2. Yeni branch aç (VS Code terminali)
+
+git checkout main
+git pull origin main
+git checkout -b feature/ai-asistan
+
+3. Dosyaları oluştur
+
+projemm'e sağ tıkla → New File → adı netlify/functions/asistan.mjs. İçeriğine asistan-gemini.mjs dosyasının içeriğini yapıştır, Ctrl + S. Dosya adı asistan.mjs kalsın, içi Gemini sürümü olsun.
+New File → netlify.toml → netlify.toml içeriğini yapıştır, Ctrl + S.
+index.html'i aç → Ctrl + A → site-ai-index.html içeriğini yapıştır → Ctrl + S.
+
+4. ai-log dosyasını güncelle
+
+git mv ai_log_md ai-log.md
+
+ai-log.md'nin en altına şunu ekle:
+
+markdown
+## Yapay Zekâ Destekli Park Asistanı
+
+- **Kullanılan araçlar:** Claude (kod yazma ve hata ayıklama yardımı), Google Gemini API (sitedeki asistanın cevap üretmesi).
+- **Eklenen özellik:** Sürücülerin doğal dille soru sorabildiği "Park Asistanı". Sohbet kutusu, haritadaki güncel park yeri verisini Netlify Function üzerinden Gemini'ye gönderir. Asistan boş yer, engelli/elektrikli yer ve ücret sorularını cevaplar.
+- **Yapay zekâdan nasıl yararlandım:** Claude'dan özelliğin tasarımını (API anahtarının gizli kalması için sunucu fonksiyonu kullanma kararı), fonksiyon kodunu ve sohbet arayüzünü istedim. Kodları projeme ekleyip kendi ortamımda deneyip düzelttim. Plaka gibi kişisel verilerin yapay zekâya gönderilmemesine de birlikte karar verdik.
+- **Test:** Yayınlanan sitede (Netlify) örnek sorular sorarak asistanın çalıştığını doğruladım.
+
+Son satırı, gerçekten test ettikten sonra bırak.
+
+5. Gönder
+
+git add index.html netlify.toml netlify ai-log.md
+git commit -m "Yapay zekâ destekli park asistanı eklendi (Netlify Function + Gemini)"
+git push -u origin feature/ai-asistan
+
+GitHub'da Pull requests → New pull request ile feature/ai-asistan'ı main'e birleştir.
+
+6. Netlify'da yayınla
+
+netlify.com → Sign up with GitHub.
+Add new site → Import an existing project → GitHub → projemm.
+Branch main, Build command boş, Publish directory . → Deploy.
+Site configuration → Environment variables → Add a variable: Key GEMINI_API_KEY, Value anahtarın.
+Deploys → Trigger deploy → Deploy site.
+
+7. Dene
+Netlify'ın verdiği https://....netlify.app adresini aç, sağ alttaki 🤖 Park Asistanı'na bas ve "Kaç yer boş?" diye sor.
+
+Hata çıkarsa
+"kod 404" veya "kod 400": Model adı değişmiş olabilir. AI Studio'da güncel bir flash modelin adına bak, Netlify'da GEMINI_MODEL adlı bir değişken ekle (örnek değer: gemini-3.5-flash), tekrar deploy et.
+"GEMINI_API_KEY tanımlı değil": 4. ve 5. adımı kontrol et. Değişkeni ekledikten sonra yeniden deploy gerekiyor.
+"Asistan şu an yoğun": Ücretsiz katmanın limiti dolmuş, birkaç dakika bekle.
+
+Asistan GitHub Pages adresinde çalışmaz, sadece Netlify adresinde. Teslimde Netlify bağlantısını ver.
+
+Takıldığın adımda ekran görüntüsünü at, oradan devam edelim.
+
+Doğru yerdesin, bu Google AI Studio'nun ana sayfası. API anahtarı sayfası bu ekranda ayrı bir menü olarak görünmüyor, iki yoldan ulaşabilirsin.
+
+1. En kolayı: adresi doğrudan aç
+Tarayıcıda yeni bir sekme açıp şunu yaz:
+
+aistudio.google.com/apikey
+
+2. Ekrandaki simgeyle
+Sol alt köşede, htcyagmur06@gmail... hesap kutusunun hemen üstünde dört küçük simge var: zil, dişli, büyüteç ve en sağda anahtar simgesi (🔑). Ona tıkla, API anahtarları sayfası açılır.
+
+API anahtarı sayfasında
+
+Create API key butonuna tıkla.
+Proje seçmen istenirse Create API key in new project de (veya var olan bir projeyi seç).
+Çıkan anahtarı kopyala (yanındaki kopyala simgesiyle) ve Not Defteri'ne geçici olarak yapıştır.
+Anahtarı koda, GitHub'a veya sohbete yazma. Netlify'da ortam değişkenine koyacağız.
+
+Sayfa farklı görünürse (buton adı değişmiş olabilir), ekran görüntüsünü at. Anahtarı aldıktan sonra sıradaki adım VS Code'da yeni branch açıp dosyaları oluşturmak. Hazır olunca yaz.
+
+ben- bastım fakat bırşey açılmadı
+
+Anahtar simgesi bazen açılmıyor, sorun sende değil. Şunları sırayla dene:
+
+1. Adresi doğrudan yaz (en güvenilir yol)
+Tarayıcıda yeni bir sekme aç, adres çubuğuna şunu yazıp Enter'a bas:
+
+aistudio.google.com/apikey
+
+2. Açılmazsa
+
+Simgeye bastığında yeni bir sekme veya pencere açılmış olabilir. Tarayıcının adres çubuğunun sağında "pop-up engellendi" simgesi varsa ona tıkla ve izin ver.
+Sayfayı Ctrl + F5 ile yenile, sonra tekrar dene.
+Sol alttaki dişli (⚙) simgesine tıkla, açılan menüde API keys veya Projects gibi bir seçenek varsa onu seç.
+Reklam engelleyici veya benzeri eklenti kullanıyorsan geçici olarak kapat ya da gizli pencerede dene.
+
+3. Sayfa açılınca
+Bazen önce bir kullanım şartları (Terms of Service) kutusu çıkar. Onaylamadan butonlar çalışmaz. Onayla, sonra Create API key'e bas.
+
+4. Hâlâ açılmazsa
+Adresi yazdıktan sonra ekranda ne çıktığını (hata mesajı, boş sayfa, giriş ekranı) ekran görüntüsüyle at, oradan devam edelim.
+
+Anahtarı aldığında kopyalayıp Not Defteri'ne yapıştır. Sohbete veya GitHub'a koyma.
+
+ben- üstte köşede Create APİ key seceneği var onu seçsem olur mu
+
+Evet, o doğru buton. Create API key'e bas.
+
+Sonra
+
+Proje seçmen istenirse Create API key in new project de. Hiç proje yoksa kendisi oluşturur.
+Anahtar listede görünür. Anahtarın yanındaki kopyala simgesine bas veya anahtara tıklayıp metni kopyala. Anahtar genelde AIza... ile başlar.
+Kopyaladığın anahtarı Not Defteri'ne geçici olarak yapıştır. Netlify adımında lazım olacak.
+
+Anahtarı koda, GitHub'a veya sohbete yazma. Yanlışlıkla paylaşırsan aynı sayfadan silip yenisini oluştur.
+
+Anahtarı aldıktan sonra sıradaki adım VS Code'da yeni branch açmak (git checkout main, git pull origin main, git checkout -b feature/ai-asistan) ve dosyaları oluşturmak. Anahtar ekranında bir hata çıkarsa ekran görüntüsünü at.
+
+Bu ekran doğru. Anahtar adı ve proje zaten uygun, hiçbir şeyi değiştirmene gerek yok.
+
+Yapacakların
+
+İstersen anahtarın adını akillipark gibi bir şeyle değiştir (zorunlu değil, ileride hangisinin ne işe yaradığını hatırlamana yarar).
+Choose an imported project kısmı Default Gemini Project olarak kalsın.
+Create key butonuna bas.
+
+Sonra
+
+Anahtar listede görünür. Yanındaki kopyala simgesine bas veya anahtara tıklayıp metni kopyala (AIza... ile başlar).
+Kopyaladığını Not Defteri'ne geçici yapıştır.
+
+Adının "Gemini API Key 2" olması, daha önce bir anahtar oluşturduğunu gösteriyor. Eski anahtarı hatırlamıyorsan ve kullanmıyorsan aynı sayfadan silebilirsin. Aktif bir anahtarı gereksiz bırakmamak iyi bir alışkanlık.
+
+Anahtarı alınca bana "aldım" yaz, VS Code adımlarına geçelim. Anahtarı buraya yapıştırma.
+
+ben- devam edelm
+
+Anahtarı aldıysan sıra VS Code'da. Terminalin başında ...\AkilliPark\projemm> yazdığından emin ol.
+
+1. Yeni branch aç
+
+Terminale sırayla yaz (her birinden sonra Enter):
+
+git checkout main
+git pull origin main
+git checkout -b feature/ai-asistan
+
+Sol altta feature/ai-asistan yazmalı.
+
+2. Üç dosyayı hazırla
+
+Sohbetteki şu dosyaları indir: asistan-gemini.mjs, netlify.toml, site-ai-index.html. Her birini sağ tıklayıp Birlikte aç → Not Defteri ile aç, içeriği Ctrl + A, Ctrl + C ile kopyalayacaksın.
+
+a) Fonksiyon dosyası
+
+VS Code'da soldaki listede projemm yazısına sağ tıkla → New File...
+Adı olarak netlify/functions/asistan.mjs yaz, Enter'a bas. VS Code netlify ve functions klasörlerini kendisi oluşturur.
+asistan-gemini.mjs içeriğini yapıştır, kodun içindeyken Ctrl + S.
+
+b) Netlify ayar dosyası
+
+Yine projemm'e sağ tıkla → New File... → adı netlify.toml.
+netlify.toml içeriğini yapıştır, Ctrl + S.
+
+c) Siteyi güncelle
+
+Soldan index.html'i aç, kodun içine tıkla, Ctrl + A ile hepsini seç.
+site-ai-index.html içeriğini yapıştır, Ctrl + S.
+3. Kontrol
+
+Soldaki listede şunlar görünmeli: netlify klasörü (içinde functions/asistan.mjs), netlify.toml ve değişmiş index.html. Terminalde git status yaz:
+
+modified: index.html
+Untracked files: altında netlify.toml ve netlify/
+
+Bunları görüyorsan hazırsın. index.html içinde Ctrl + F ile asBtn ara, sonuç çıkmalı. Yoksa eski kod kalmıştır, yapıştırmayı tekrarla.
+
+4. Dene (isteğe bağlı)
+
+Sayfayı Go Live ile açıp sağ altta 🤖 Park Asistanı butonunu görebilirsin. Sohbet burada hata verecek, çünkü asistan fonksiyonu sadece Netlify'da çalışır. Bu normal, düğmenin ve kutunun göründüğünü kontrol etmen yeterli.
+
+Bunları yapınca git status çıktısını ya da ekran görüntüsünü at, sonraki adım ai-log dosyası ve commit.
+
+ben- dosyaları tekrar atar mısın
+
+Üç dosyayı tekrar ekledim. Hangisinin nereye gideceği şöyle:
+
+Dosya	VS Code'da oluşturacağın dosya
+asistan-gemini.mjs	netlify/functions/asistan.mjs (yeni dosya, adı değişiyor)
+netlify.toml	netlify.toml (yeni dosya)
+site-ai-index.html	mevcut index.html'in içeriğinin yerine geçer
+
+İçeriklerini Not Defteri'nde açıp Ctrl + A, Ctrl + C ile kopyalayarak yapıştır. netlify.toml küçük bir dosya, içinde sadece birkaç satır var, bu normal.
+
+Doğru dosyayı yapıştırdığını anlamak için
+
+asistan.mjs içinde GEMINI_API_KEY geçmeli.
+index.html içinde Ctrl + F ile asBtn aratınca sonuç çıkmalı.
+
+Dosya adı kutusuna netlify/functions/asistan.mjs yazarken eğik çizgileri aynen yaz. VS Code klasörleri kendisi oluşturur.
+
+Üçünü de oluşturduktan sonra terminalde git status yaz ve çıktıyı at, oradan devam edelim.
+
+
+Checking branch status and preparing the three new files.
+
+Her şey doğru gitmiş. git pull ile main'e yönetim paneli geldi (admin.html, veri.js ve güncel index.html), yeni feature/ai-asistan dalını açmışsın ve git status temiz. Şu an dosyaları oluşturmaya hazırsın.
+
+Şimdi yapacakların (VS Code'da)
+
+1. Fonksiyon dosyası
+
+Soldaki listede projemm yazısına sağ tıkla → New File...
+Adı olarak netlify/functions/asistan.mjs yaz, Enter'a bas.
+asistan-gemini.mjs dosyasının içeriğini kopyalayıp yapıştır, kodun içindeyken Ctrl + S.
+
+2. Netlify ayar dosyası
+
+projemm'e sağ tıkla → New File... → adı netlify.toml.
+netlify.toml içeriğini yapıştır, Ctrl + S.
+
+3. Siteyi güncelle
+
+Soldan index.html'i aç, kodun içine tıkla, Ctrl + A.
+site-ai-index.html içeriğini yapıştır, Ctrl + S.
+
+4. Kontrol
+Terminalde git status yaz. Şunları görmelisin:
+
+modified: index.html
+Untracked files: altında netlify.toml ve netlify/
+
+5. ai-log dosyasını yeniden adlandır
+Bu aşamada da yapabilirsin:
+
+git mv ai_log_md ai-log.md
+
+Sonra ai-log.md'yi aç, en alta "Yapay Zekâ Destekli Park Asistanı" bölümünü ekle (daha önce verdiğim Gemini metni) ve Ctrl + S.
+
+6. Commit ve push
+
+git add index.html netlify.toml netlify ai-log.md
+git commit -m "Yapay zekâ destekli park asistanı eklendi (Netlify Function + Gemini)"
+git push -u origin feature/ai-asistan
+
+index.html'e yapıştırdıktan sonra Ctrl + F ile asBtn aratıp sonuç çıktığını kontrol et. Çıkmazsa eski kod kalmıştır. git status çıktısını veya takıldığın yeri yazarsan devam ederiz.
+
+Reading the screenshot's context menu.
+
+Bu menü yanlış yere sağ tıklayınca çıkıyor, "New File" burada yok. Menüyü Esc ile kapat.
+
+Yeni dosyayı oluşturmanın iki yolu
+
+1. Simgeyle (en kolayı)
+Soldaki listede projemm yazan satırın sağında küçük simgeler var: ilki kâğıt ve artı (New File) simgesi. Fareyi projemm satırının üzerine getirince görünürler. Ona tıkla, açılan kutuya netlify/functions/asistan.mjs yaz ve Enter'a bas.
+
+2. Sağ tıkla
+Dosya listesinde bir dosyanın adının üstüne (örneğin index.html) veya projemm klasör adının üstüne sağ tıkla. Açılan menüde New File... seçeneği vardır. Başlık satırlarına (Open Editors, Outline, Timeline) sağ tıklarsan gördüğün menü çıkar.
+
+Dosya adını yazarken
+Eğik çizgileri aynen yaz: netlify/functions/asistan.mjs. VS Code netlify ve functions klasörlerini kendisi oluşturur. Dosya oluşunca içine asistan-gemini.mjs içeriğini yapıştır ve Ctrl + S ile kaydet.
+
+Sol listede dosyaları göremiyorsan Explorer paneli daralmış olabilir. Solda en üstteki iki kâğıt simgesine (Explorer) tıkla.
+
+Yine açılmazsa ekran görüntüsünü at.
+
+ben- açtım
+
+Güzel. Şimdi sırayla devam et:
+
+1. Fonksiyon dosyasının içini doldur
+
+Açtığın asistan.mjs dosyası boş olmalı. Sohbetteki asistan-gemini.mjs dosyasını Not Defteri ile aç, Ctrl + A, Ctrl + C ile kopyala.
+VS Code'da boş dosyaya tıkla, Ctrl + V ile yapıştır.
+Kodun içindeyken Ctrl + S ile kaydet. Sekmedeki dosya adının yanında beyaz nokta kalmamalı.
+Kontrol: dosyada GEMINI_API_KEY yazısı geçmeli (Ctrl + F ile aratabilirsin).
+
+2. netlify.toml dosyasını oluştur
+Aynı yöntemle yeni dosya aç, adı netlify.toml olsun. Sohbetteki netlify.toml içeriğini yapıştır (sadece birkaç satır) ve Ctrl + S.
+
+3. index.html'i güncelle
+Soldan index.html'i aç, kodun içine tıkla, Ctrl + A. site-ai-index.html içeriğini yapıştır, Ctrl + S. Kontrol için Ctrl + F ile asBtn ara, sonuç çıkmalı.
+
+4. Durumu kontrol et
+Terminalde git status yaz. Şunları görmelisin:
+
+modified: index.html
+Untracked files: altında netlify.toml ve netlify/
+
+Çıktıyı veya ekran görüntüsünü atarsan ai-log dosyası ve commit adımına geçeriz.
+
+ben- kağıt artı olan sımge açılmıyor
+
+asistan.mjs dosyası doğru yerde: netlify\functions\asistan.mjs, yanında yeşil U var (yeni dosya demek). İçine asistan-gemini.mjs içeriğini yapıştırıp Ctrl + S yaptığından emin ol.
+
+Simge çalışmıyorsa netlify.toml dosyasını başka yoldan oluşturabilirsin.
+
+Yol 1: Terminalden (en garantisi)
+Terminale tıkla (satırın başında ...\projemm> yazmalı) ve şunu yaz:
+
+New-Item netlify.toml -ItemType File
+
+Soldaki listede netlify.toml görünür. Ona tıkla, açılan boş dosyaya netlify.toml içeriğini yapıştır ve Ctrl + S yap.
+
+Yol 2: Sağ tıkla
+Listede kök klasördeki bir dosyaya, örneğin index.html'e sağ tıkla → New File... seç, adı netlify.toml yaz. Dosya, tıkladığın dosyayla aynı klasörde (kök klasörde) oluşur.
+
+Dikkat: Şu an listede netlify\functions satırı seçili (gri vurgulu). Simgeyle yeni dosya açarsan seçili klasörün içine, yani yanlış yere oluşur. Önce projemm yazısına tıkla, sonra simgeyi dene.
+
+Sonra
+
+index.html'i aç, Ctrl + A, site-ai-index.html içeriğini yapıştır, Ctrl + S. Kontrol için Ctrl + F ile asBtn ara, sonuç çıkmalı.
+Terminalde git status yaz. modified: index.html ile Untracked files: altında netlify.toml ve netlify/ görmelisin.
+
+Bir şey olmazsa ekran görüntüsü at.
+
+Dosya oluşmuş. Çıktıda netlify.toml adı ve Length 0 yazıyor, yani dosya var ama içi boş. Dikey harfler terminalin dar olmasından, bir sorun yok.
+
+Şimdi içini doldur
+
+Soldaki listede netlify.toml dosyasına tıkla (kök klasörde, index.html'in yanında görünür).
+Sohbetteki netlify.toml dosyasını Not Defteri ile aç, içeriği Ctrl + A, Ctrl + C ile kopyala. İçinde şu satırlar olmalı:
+[build]
+  publish = "."
+  functions = "netlify/functions"
+VS Code'daki boş dosyaya yapıştır, kodun içindeyken Ctrl + S ile kaydet.
+
+Sonra index.html'i güncelle
+
+Soldan index.html'i aç, kodun içine tıkla, Ctrl + A.
+site-ai-index.html içeriğini yapıştır, Ctrl + S.
+Ctrl + F ile asBtn ara, sonuç çıkmalı.
+
+Kontrol
+Terminalde:
+
+git status
+
+Şunları görmelisin:
+
+modified: index.html
+Untracked files: altında netlify.toml ve netlify/
+
+Çıktıyı atarsan ai-log.md ve commit adımına geçeriz.
+
+Listede netlify.toml görünmüyor, ama terminal dosyanın oluştuğunu göstermişti. Explorer büyük ihtimalle listeyi yenilememiş.
+
+1. Listeyi yenile
+projemm satırının sağındaki dairesel ok simgesine (Refresh Explorer) tıkla. netlify.toml listede, index.html ile Models.cs arasında görünmeli.
+
+2. Hâlâ yoksa terminalden kontrol et
+
+dir netlify.toml
+
+Dosya bilgisi çıkıyorsa var demektir, listede görünmesini bekle. "Cannot find path" yazarsa şunu çalıştırıp tekrar oluştur:
+
+New-Item netlify.toml -ItemType File
+
+3. Dosyanın içini doldur
+netlify.toml'a tıkla, Not Defteri'nde açtığın netlify.toml içeriğini yapıştır, Ctrl + S. İçinde [build], publish = "." ve functions = "netlify/functions" satırları olmalı.
+
+4. index.html kontrolü
+Seçili görünen index.html'de Ctrl + F ile asBtn ara.
+
+Sonuç çıkıyorsa yapay zekâ sürümü yapıştırılmış, tamam.
+Sonuç yoksa Ctrl + A, site-ai-index.html içeriğini yapıştır, Ctrl + S.
+
+5. Son kontrol
+
+git status
+
+modified: index.html ve Untracked files: altında netlify.toml ile netlify/ görmelisin. Çıktıyı atarsan commit adımına geçeriz.
+
+Checking the repo status for untracked files.
+
+Çıktı iyi, ama bir şey eksik. netlify.toml ve netlify/ dosyaları listede, ama modified: index.html yok. Yani index.html hâlâ eski haliyle, sohbet kutusunun olduğu yeni sürüm yapıştırılmamış. Ayrıca bu iki dosyanın içinin dolu olup olmadığını da kontrol etmen gerekiyor, çünkü Git boş dosyaları da yeni dosya olarak gösterir.
+
+1. index.html'i güncelle
+
+Soldan index.html'e tıkla, kodun içine bir kere tıkla ve Ctrl + A ile hepsini seç.
+Sohbetteki site-ai-index.html dosyasını Not Defteri ile aç, Ctrl + A, Ctrl + C ile kopyala.
+VS Code'a dönüp Ctrl + V ile yapıştır, kodun içindeyken Ctrl + S ile kaydet.
+Kontrol: Ctrl + F ile asBtn ara, sonuç çıkmalı.
+
+2. Diğer iki dosyanın dolu olduğunu kontrol et
+
+netlify.toml'u aç. İçinde [build], publish = "." ve functions = "netlify/functions" yazmalı. Boşsa içeriği yapıştırıp Ctrl + S yap.
+netlify/functions/asistan.mjs'i aç. İçinde GEMINI_API_KEY geçmeli (Ctrl + F ile aratabilirsin). Boşsa asistan-gemini.mjs içeriğini yapıştırıp Ctrl + S yap.
+
+3. Tekrar kontrol et
+
+git status
+
+Artık modified: index.html ve Untracked files: altında netlify.toml ile netlify/ görmelisin.
+
+4. ai-log dosyası
+
+git mv ai_log_md ai-log.md
+
+ai-log.md'yi aç, en alta Gemini'li "Yapay Zekâ Destekli Park Asistanı" bölümünü ekle ve Ctrl + S yap.
+
+Sonra git status çıktısını atarsan commit ve push adımına geçeriz.
+
+Küçük bir yazım hatası: git satus yazmışsın, doğrusu git status (t harfi eksik). Git de "en benzer komut status" diye uyarıyor.
+
+Yukarıdaki satırda no changes added to commit yazıyor, bu da index.html gibi değiştirilmiş dosyalar olduğunu ama henüz git add ile pakete eklenmediğini gösteriyor. Bu normal bir durum.
+
+Terminale şunu yaz:
+
+git status
+
+Şunları görmelisin:
+
+modified: index.html (kırmızı)
+Untracked files: altında netlify.toml ve netlify/
+
+Hepsi görünüyorsa dosyalar hazır demektir. O zaman sırayla şunları yaz:
+
+git mv ai_log_md ai-log.md
+
+ai-log.md dosyasını aç, en alta Gemini'li "Yapay Zekâ Destekli Park Asistanı" bölümünü ekle ve Ctrl + S ile kaydet. Sonra:
+
+git add index.html netlify.toml netlify ai-log.md
+git commit -m "Yapay zekâ destekli park asistanı eklendi (Netlify Function + Gemini)"
+git push -u origin feature/ai-asistan
+
+git status çıktısında modified: index.html görünmüyorsa söyle, yeni sürümün yapıştırılıp kaydedildiğini birlikte kontrol edelim.
 
 
 
