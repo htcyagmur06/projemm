@@ -60,31 +60,54 @@ export default async (req) => {
 
   const icerik = [...gecmis, { role: "user", parts: [{ text: mesaj }] }];
 
-  try {
-    const r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": anahtar },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: sistem }] },
-          contents: icerik,
-          generationConfig: { temperature: 0.4, maxOutputTokens: 1000 },
-        }),
-        signal: AbortSignal.timeout(20000),
+  // Gemini geçici olarak yoğunsa (503 gibi) kısa aralıkla tekrar dener.
+  // Netlify fonksiyon süresi kısa olduğu için toplam süre ~9 sn ile sınırlı.
+  const YEDEK = process.env.GEMINI_FALLBACK_MODEL || MODEL;
+  const baslangic = Date.now();
+  let sonKod = 0;
+
+  for (let deneme = 0; deneme < 3; deneme++) {
+    const kalan = 9000 - (Date.now() - baslangic);
+    if (kalan < 1500) break;
+    const model = deneme === 0 ? MODEL : YEDEK;
+    try {
+      const r = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": anahtar },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: sistem }] },
+            contents: icerik,
+            generationConfig: { temperature: 0.4, maxOutputTokens: 1000 },
+          }),
+          signal: AbortSignal.timeout(Math.min(kalan, 6000)),
+        }
+      );
+      if (r.ok) {
+        const veri = await r.json();
+        const cevap = (veri?.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
+        if (!cevap) return yanit({ hata: "Asistan boş cevap döndürdü, soruyu değiştirip tekrar dene." }, 502);
+        return yanit({ cevap });
       }
-    );
-    if (r.status === 429) return yanit({ hata: "Asistan şu an yoğun, biraz sonra tekrar dene." }, 429);
-    if (!r.ok) {
-      console.error("Gemini hata:", r.status, (await r.text()).slice(0, 300));
-      return yanit({ hata: "Yapay zekâ servisi cevap vermedi (kod " + r.status + ")." }, 502);
+      sonKod = r.status;
+      if (r.status === 429) return yanit({ hata: "Asistan şu an yoğun, biraz sonra tekrar dene." }, 429);
+      if (![500, 502, 503, 504].includes(r.status)) {
+        console.error("Gemini hata:", r.status, (await r.text()).slice(0, 300));
+        return yanit({ hata: "Yapay zekâ servisi cevap vermedi (kod " + r.status + ")." }, 502);
+      }
+      console.error("Gemini geçici hata:", r.status, "deneme", deneme + 1);
+    } catch (e) {
+      sonKod = 0;
+      console.error("Asistan hata:", e?.message, "deneme", deneme + 1);
     }
-    const veri = await r.json();
-    const cevap = (veri?.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
-    if (!cevap) return yanit({ hata: "Asistan boş cevap döndürdü, soruyu değiştirip tekrar dene." }, 502);
-    return yanit({ cevap });
-  } catch (e) {
-    console.error("Asistan hata:", e?.message);
-    return yanit({ hata: "Yapay zekâ servisine ulaşılamadı." }, 502);
+    await new Promise((res) => setTimeout(res, 700));
   }
+
+  return yanit(
+    { hata: sonKod
+        ? `Yapay zekâ servisi şu an yoğun (kod ${sonKod}). Birkaç saniye sonra tekrar dene.`
+        : "Yapay zekâ servisine ulaşılamadı, tekrar dene." },
+    502
+  );
 };
